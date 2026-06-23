@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Quote</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Rocket Cars</h1>
+    <nav>
+      <button 
+        onclick="location.href='loginproduct.html'"
+        style="
+          background-color: #321a5a;
+          color: white;
+          padding: 14px 28px;
+          font-size: 18px;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          box-shadow: 0 0 10px #9333ea;
+          transition: background-color 0.3s ease, box-shadow 0.3s ease;"
+        onmouseover="this.style.backgroundColor='#4c1d95'; this.style.boxShadow='0 0 15px #c084fc';"
+        onmouseout="this.style.backgroundColor='#321a5a'; this.style.boxShadow='0 0 10px #9333ea';"
+      >
+        Back To Listings
+      </button>
+    </nav>
+  </header>
+
+  <main><br><br><br>
+    <div class="container" style="text-align: center; margin-bottom: 40px;">
+  <h2 style="margin-bottom: 10px;">Request a Quote</h2>
+</div>
+
+    
+    <form id="quote-form">
+      <div class="form-group">
+        <label for="car-model">Car Model:</label>
+        <select id="car-model" name="carModel">
+          <option value="">Select a Car</option>
+          <option value="car1">Octane</option>
+          <option value="car2">Dominus</option>
+          <option value="car3">Fennec</option>
+          <option value="car4">Merc</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Your Email:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number (Optional):</label>
+        <input type="tel" id="phone" name="phone">
+      </div>
+
+      <div class="form-group">
+        <label for="message">Additional Message (Optional):</label>
+        <textarea id="message" name="message" rows="5"></textarea>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Rocket cars</p>
+  </footer>
+
+</body>
+</html>

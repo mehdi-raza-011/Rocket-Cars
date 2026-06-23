@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Rocket Cars</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Rocket Cars</h1>
+    <nav>
+      <button onclick="location.href='dashboard.html'">Back To Dashboard</button>
+	  <button onclick="location.href='index.html'">Logout</button>
+    </nav>
+	
+  </header>
+
+  <main><br><br><br><br><br><br><br>
+    <h2 align="center">Our Car Listings</h2>
+	<h3 align="center">Click On The Cars For More Information</h3>
+	<div class="container">
+		<div class="search-bar">
+            <input type="text" id="searchName" placeholder="Search by car name..." onfocus="redirectToSearchPage()">
+        </div>
+       <div id="carList">
+    <!-- Car listings -->
+    <div class="car" data-name="Octane" data-price="32000" data-year="2025" data-mileage="5000" data-condition="New">
+        <h2>Octane</h2>
+        <a href="carmodel1Logdot.html"><img src="octane.jpeg" alt="Octane"></a>
+        <p>Price: $20,000</p>
+        <p>Year: 2025</p>
+        <p>Mileage: 5,000 miles</p>
+        <p>Condition: New</p>
+        <p>Top-tier performance with unmatched versatility. Ideal for competitive driving.</p>
+    </div>
+    <br></br>
+
+    <div class="car" data-name="Dominus" data-price="28000" data-year="2025" data-mileage="12000" data-condition="Used">
+        <h2>Dominus</h2>
+        <a href="carmodel2Logdot.html"><img src="dominus.jpeg" alt="Dominus"></a>
+        <p>Price: $25,000</p>
+        <p>Year: 2025</p>
+        <p>Mileage: 12,000 miles</p>
+        <p>Condition: Used</p>
+        <p>Powerful muscle design. Known for its flat frame and drifting control.</p>
+    </div>
+    <br></br>
+
+    <div class="car" data-name="Fennec" data-price="36000" data-year="2025" data-mileage="8000" data-condition="Certified Pre-owned">
+        <h2>Fennec</h2>
+        <a href="carmodel3Logdot.html"><img src="fennec.jpeg" alt="Fennec"></a>
+        <p>Price: $70,000</p>
+        <p>Year: 2025</p>
+        <p>Mileage: 8,000 miles</p>
+        <p>Condition: Pre-owned</p>
+        <p>Boxy and compact. A favorite for those who demand control and hitbox precision.</p>
+    </div>
+    <br></br>
+
+    <div class="car" data-name="Merc" data-price="24000" data-year="2025" data-mileage="18000" data-condition="Pre-owned">
+        <h2>Merc</h2>
+        <a href="carmodel4Logdot.html"><img src="merc.jpeg" alt="Merc"></a>
+        <p>Price: $90,000</p>
+        <p>Year: 2025</p>
+        <p>Mileage: 18,000 miles</p>
+        <p>Condition: Pre-owned</p>
+        <p>Big-body build for heavy impacts. Built for utility and dominance on rough roads.</p>
+    </div>
+</div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Rocket Cars</p>
+  </footer>
+  
+  <div id="hamburger" onclick="scrollToTop()">&#9776;</div>
+    <script>
+        function redirectToSearchPage() {
+            window.location.href = 'searchLogdn.html';
+        }
+
+        // JavaScript for scroll-to-top functionality
+        window.onscroll = function() {
+            const header = document.getElementById("header");
+            const hamburger = document.getElementById("hamburger");
+            if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
+                header.classList.add("hidden");
+                hamburger.style.display = "block";
+            } else {
+                header.classList.remove("hidden");
+                hamburger.style.display = "none";
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+		
+
+</body>
+</html>

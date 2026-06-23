@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Sign In</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Login / Sign In</h1>
+    <button 
+      onclick="location.href='index.html'" 
+      style="
+        background-color: #321a5a;
+        color: white;
+        padding: 14px 28px;
+        font-size: 18px;
+        border: none;
+        border-radius: 6px;
+        margin-top: 10px;
+        cursor: pointer;
+        box-shadow: 0 0 10px #9333ea;
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;"
+      onmouseover="this.style.backgroundColor='#4c1d95'; this.style.boxShadow='0 0 15px #c084fc';"
+      onmouseout="this.style.backgroundColor='#321a5a'; this.style.boxShadow='0 0 10px #9333ea';"
+    >
+      Return Home
+    </button>
+  </header>
+
+  <div class="main-content">
+    <form onsubmit="return handleLogin()" style="margin-top: 180px;">
+      <div class="form-group">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+
+      <button type="submit">Login</button>
+
+
+
+      <p><strong>Customer</strong> Username: <strong>customer</strong><br>
+         Password: <strong>cus123</strong></p>
+
+      <p><strong>Admin</strong> Username: <strong>admin</strong><br>
+         Password: <strong>admin123</strong></p>
+
+      <p style="text-align: center;">Don't have an account?</p>
+      <div style="text-align: center;">
+        <button type="button" onclick="location.href='signup.html'">Sign Up Here</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function handleLogin() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      if (username === 'admin' && password === 'admin123') {
+        location.href = 'admin.html';
+        return false;
+      } else if (username === 'customer' && password === 'cus123') {
+        location.href = 'dashboard.html';
+        return false;
+      } else {
+        alert('Invalid username or password');
+        return false;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rocket Cars Admin</title>
+  <style>
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #0b0f1a;
+      color: #e0e0f8;
+    }
+
+    .header {
+      background-color: #120a25;
+      color: #ffffff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 0 15px rgba(124, 58, 237, 0.3);
+    }
+
+    .logout-button {
+      background-color: #321a5a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 5px;
+      box-shadow: 0 0 8px #9333ea;
+    }
+
+    .logout-button:hover {
+      background-color: #4c1d95;
+      box-shadow: 0 0 12px #c084fc;
+    }
+
+    .nav {
+      background-color: #1a1230;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 0;
+      box-shadow: 0 0 10px rgba(147, 51, 234, 0.3);
+    }
+
+    .nav a {
+      color: #ffffff;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 5px;
+      background-color: #321a5a;
+      box-shadow: 0 0 6px #9333ea;
+      transition: 0.3s;
+    }
+
+    .nav a:hover {
+      background-color: #4c1d95;
+      box-shadow: 0 0 12px #c084fc;
+      color: #fff;
+    }
+
+    .main {
+      padding: 30px 20px 100px;
+    }
+
+    .footer {
+      background-color: #120a25;
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 0;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      box-shadow: 0 0 10px rgba(147, 51, 234, 0.2);
+    }
+
+    .card {
+      background-color: #1a1230;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(124, 58, 237, 0.3);
+      margin: 20px 0;
+      padding: 20px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #0f0a1d;
+      color: #e0e0f8;
+    }
+
+    table, th, td {
+      border: 1px solid #3f2a5a;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #321a5a;
+      color: #fff;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .action-buttons button {
+      background-color: #321a5a;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      box-shadow: 0 0 5px #9333ea;
+      cursor: pointer;
+    }
+
+    .action-buttons button:hover {
+      background-color: #4c1d95;
+      box-shadow: 0 0 10px #c084fc;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #c084fc;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #7c3aed;
+      border-radius: 5px;
+      background-color: #140d25;
+      color: #e0e0f8;
+    }
+
+    input[type="submit"],
+    input[type="button"] {
+      background-color: #321a5a;
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 5px;
+      box-shadow: 0 0 8px #9333ea;
+    }
+
+    input[type="submit"]:hover,
+    input[type="button"]:hover {
+      background-color: #4c1d95;
+      box-shadow: 0 0 12px #c084fc;
+    }
+  </style>
+</head>
+<body>
+
+
+    <div class="header">
+        <h1>Rocket Cars Admin Panel</h1>
+        <button class="logout-button" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="nav">
+        <a href="#dashboard" onclick="showSection('dashboard')">Dashboard</a>
+        <a href="#inventory" onclick="showSection('inventory')">Inventory</a>
+        <a href="#sales" onclick="showSection('sales')">Sales</a>
+        <a href="#customers" onclick="showSection('customers')">Customers</a>
+        <a href="#reports" onclick="showSection('reports')">Reports</a>
+        <a href="#settings" onclick="showSection('settings')">Settings</a>
+    </div>
+
+    <div class="main">
+        <div id="dashboard" class="section" style="display:block;">
+            <h2>Dashboard</h2>
+            <div class="card">
+                <h3>Welcome Admin!</h3>
+                <p>This is the admin panel for Rocket Cars. Here you can manage inventory, sales, customers, and view reports.</p>
+            </div>
+            <div class="card">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#add-car" onclick="showSection('add-car')">Add New Car</a></li>
+                    <li><a href="#sales" onclick="showSection('sales')">View Sales</a></li>
+                    <li><a href="#customer-support" onclick="showSection('customer-support')">Customer Support</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="inventory" class="section">
+            <h2>Inventory</h2>
+            <div class="card">
+                <h3>Manage Inventory</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Car Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="car-list">
+                        <tr>
+                            <td>Octane</td>
+                            <td class="action-buttons">
+                                <button onclick="editCar(this)">Edit</button>
+                                <button onclick="deleteCar(this)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Dominus</td>
+                            <td class="action-buttons">
+                                <button onclick="editCar(this)">Edit</button>
+                                <button onclick="deleteCar(this)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Fennec</td>
+                            <td class="action-buttons">
+                                <button onclick="editCar(this)">Edit</button>
+                                <button onclick="deleteCar(this)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Merc</td>
+                            <td class="action-buttons">
+                                <button onclick="editCar(this)">Edit</button>
+                                <button onclick="deleteCar(this)">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="sales" class="section">
+            <h2>Sales</h2>
+            <div class="card">
+                <h3>Sales Records</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sale ID</th>
+                            <th>Car Name</th>
+                            <th>Customer Name</th>
+                            <th>Sale Date</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Octane</td>
+                            <td>John Doe</td>
+                            <td>2025-05-20</td>
+                            <td>$20,000</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Dominus</td>
+                            <td>Joe Blow</td>
+                            <td>2025-07-13</td>
+                            <td>$25,000</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Fennec</td>
+                            <td>Harry Pot</td>
+                            <td>2025-06-31</td>
+                            <td>$70,000</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Merc</td>
+                            <td>Jane Davis</td>
+                            <td>2025-09-11</td>
+                            <td>$90,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="customers" class="section">
+            <h2>Customers</h2>
+            <div class="card">
+                <h3>Customer Information</h3>
+                <table>
+                    <thead>
+                    <thead>
+    <tr>
+        <th>Customer ID</th>
+        <th>Customer Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Address</th>
+    </tr>
+</thead>
+<tbody>
+    <tr>
+        <td>1</td>
+        <td>Jordan Rivers</td>
+        <td>jordan.rivers@example.com</td>
+        <td>(812) 334-8291</td>
+        <td>42 Sunset Blvd, Oceanview</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Emily Winters</td>
+        <td>emily.winters@example.com</td>
+        <td>(646) 721-9345</td>
+        <td>7 Pine Hill Road, Snowtown</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Mason Cole</td>
+        <td>mason.cole@example.com</td>
+        <td>(202) 678-3321</td>
+        <td>91 Elm Street, Lakeview</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Sophia Lane</td>
+        <td>sophia.lane@example.com</td>
+        <td>(470) 219-8457</td>
+        <td>18 Meadow Way, Riverdale</td>
+    </tr>
+</tbody>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="reports" class="section">
+            <h2>Reports</h2>
+            <div class="card">
+                <h3>Sales Report</h3>
+                <canvas id="salesChart" width="400" height="200"></canvas>
+            </div>
+            <div class="card">
+                <h3>Inventory Report</h3>
+                <canvas id="inventoryChart" width="400" height="200"></canvas>
+            </div>
+            <div class="card">
+                <h3>Customer Report</h3>
+                <canvas id="customersChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+
+        <div id="settings" class="section">
+            <h2>Settings</h2>
+            <div class="card">
+                <h3>Admin Settings</h3>
+                <form>
+                    <div class="form-group">
+                        <label for="site-title">Site Title:</label>
+                        <input type="text" id="site-title" name="site-title" value="Car Dealership Admin Panel">
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-email">Admin Email:</label>
+                        <input type="email" id="admin-email" name="admin-email" value="admin@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="theme-color">Theme Color:</label>
+                        <select id="theme-color" name="theme-color">
+                            <option value="#333" selected>Dark</option>
+                            <option value="#fff">Light</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="Save Settings">
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="add-car" class="section">
+            <h2>Add New Car</h2>
+            <div class="card">
+                <h3>Add New Car to Inventory</h3>
+                <form id="add-car-form">
+                    <label for="car-name">Car Name:</label>
+                    <input type="text" id="car-name" name="car-name"><br><br>
+                    <input type="button" value="Add Car" onclick="addCar()">
+                </form>
+            </div>
+        </div>
+
+        <div id="view-sales" class="section">
+            <h2>View Sales</h2>
+            <div class="card">
+                <h3>Sales Records</h3>
+                <p>View the sales records for all cars sold.</p>
+            </div>
+        </div>
+
+        <div id="customer-support" class="section">
+            <h2>Customer Support</h2>
+            <div class="card">
+                <h3>Support Tickets</h3>
+                <p>View and manage customer support tickets.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2025 Rocket Cars </p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        function showSection(sectionId) {
+            var sections = document.querySelectorAll('.section');
+            sections.forEach(function(section) {
+                section.style.display = 'none';
+            });
+            document.getElementById(sectionId).style.display = 'block';
+        }
+
+        function addCar() {
+            var carName = document.getElementById('car-name').value;
+            if (carName) {
+                var carList = document.getElementById('car-list');
+                var row = carList.insertRow();
+                var cell1 = row.insertCell(0);
+                var cell2 = row.insertCell(1);
+                cell1.innerHTML = carName;
+                cell2.innerHTML = `<div class="action-buttons">
+                                    <button onclick="editCar(this)">Edit</button>
+                                    <button onclick="deleteCar(this)">Delete</button>
+                                </div>`;
+                document.getElementById('car-name').value = '';
+            }
+        }
+
+        function editCar(button) {
+            var row = button.parentNode.parentNode.parentNode;
+            var carName = row.cells[0].innerText;
+            var newCarName = prompt("Edit car name:", carName);
+            if (newCarName) {
+                row.cells[0].innerText = newCarName;
+            }
+        }
+
+        function deleteCar(button) {
+            var row = button.parentNode.parentNode.parentNode;
+            row.parentNode.removeChild(row);
+        }
+
+        function logout() {
+            window.location.href = 'index.html';
+        }
+
+        // Sample data for reports
+        var salesData = {
+            labels: ["January", "February", "March", "April", "May"],
+            datasets: [{
+                label: "Sales",
+                data: [5000, 10000, 7500, 15000, 20000],
+                backgroundColor: "rgba(75, 192, 192, 0.6)"
+            }]
+        };
+
+        var inventoryData = {
+            labels: ["Octane", "Dominus", "Fennec", "Merc"],
+            datasets: [{
+                label: "Inventory",
+                data: [10, 5, 15, 7],
+                backgroundColor: "rgba(153, 102, 255, 0.6)"
+            }]
+        };
+
+        var customersData = {
+            labels: ["January", "February", "March", "April", "May"],
+            datasets: [{
+                label: "New Customers",
+                data: [20, 35, 25, 40, 45],
+                backgroundColor: "rgba(255, 159, 64, 0.6)"
+            }]
+        };
+
+        window.onload = function() {
+            var salesCtx = document.getElementById('salesChart').getContext('2d');
+            var salesChart = new Chart(salesCtx, {
+                type: 'bar',
+                data: salesData
+            });
+
+            var inventoryCtx = document.getElementById('inventoryChart').getContext('2d');
+            var inventoryChart = new Chart(inventoryCtx, {
+                type: 'bar',
+                data: inventoryData
+            });
+
+            var customersCtx = document.getElementById('customersChart').getContext('2d');
+            var customersChart = new Chart(customersCtx, {
+                type: 'bar',
+                data: customersData
+            });
+        };
+    </script>
+
+</body>
+</html>

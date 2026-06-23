@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Rocket Cars</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Contact Us</h1>
+    <nav>
+      <button onclick="location.href='index.html'">Home</button>
+      <button onclick="location.href='aboutus.html'">About Us</button>
+      <button onclick="location.href='signup.html'">Signup</button>
+      <button onclick="location.href='login.html'">Login</button>
+    </nav>
+  </header>
+
+  <main style="padding-top: 160px;">
+    <div style="display: flex; align-items: flex-start; justify-content: center; flex-wrap: wrap; gap: 60px; max-width: 1300px; margin: auto; padding: 0 40px;">
+      
+      
+      <div style="flex: 1; max-width: 480px;">
+        <img src="contactuspic1.jpeg" alt="Contact Image" style="width: 100%; max-width: 420px; border-radius: 12px; display: block; margin-bottom: 20px;" />
+
+        <div style="padding: 15px; text-align: center; background-color: rgba(255, 255, 255, 0.03); border-radius: 10px; max-width: 420px;">
+          <p><strong>Contact</strong><br>info@cars4life.com</p>
+          <p><strong>Based in</strong><br>Automobile City, California</p>
+        </div>
+      </div>
+
+      
+      <div style="flex: 1; max-width: 480px;">
+        <form action="#" method="post" style="display: flex; flex-direction: column; gap: 16px; margin-top: 0;">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required style="background-color: #1a1230; color: #e0e0f8; border: 1px solid #7c3aed; border-radius: 6px; padding: 10px;">
+
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required style="background-color: #1a1230; color: #e0e0f8; border: 1px solid #7c3aed; border-radius: 6px; padding: 10px;">
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required style="background-color: #1a1230; color: #e0e0f8; border: 1px solid #7c3aed; border-radius: 6px; padding: 10px;"></textarea>
+
+          <button type="submit" class="car-action-button">Contact Us</button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Rocket Cars</p>
+  </footer>
+
+</body>
+</html>
