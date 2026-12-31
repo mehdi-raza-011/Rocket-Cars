@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a quote | Rocket Cars</title>
+<meta name="description" content="Tell us which car and paint you want and get a quote.">
+<link rel="canonical" href="https://mehdi-raza-011.github.io/Rocket-Cars/quote.html">
+<meta property="og:title" content="Request a quote | Rocket Cars">
+<meta property="og:description" content="Tell us which car and paint you want and get a quote.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mehdi-raza-011.github.io/Rocket-Cars/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0920">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('rc.v2.settings')).theme}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="notice" hidden></div>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><g fill="#9a6bff"><circle cx="3" cy="3" r="2.5"/><circle cx="9" cy="3" r="2.5"/><circle cx="9" cy="9" r="2.5"/><circle cx="15" cy="9" r="2.5"/><circle cx="15" cy="15" r="2.5"/><circle cx="9" cy="21" r="2.5"/><circle cx="15" cy="21" r="2.5"/><circle cx="3" cy="27" r="2.5"/><circle cx="9" cy="27" r="2.5"/></g><g fill="#ffb02e"><circle cx="21" cy="15" r="2.5"/><circle cx="27" cy="15" r="2.5"/></g></svg>Rocket Cars</a>
+<button class="btn alt small menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="inventory.html">Inventory</a>
+<a href="compare.html">Compare</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="login.html" class="push" data-account>Sign in</a>
+</nav>
+</div></header>
+<main id="main">
+<div class="wrap"><div class="pagehead"><h1>Request a quote</h1></div>
+<div class="two" id="quotearea"><form class="form" id="quote">
+<div class="pair"><div class="f"><label for="car">Car</label><select id="car" name="car" required></select><span class="err"></span></div><div class="f"><label for="paint">Paint finish</label><select id="paint" name="paint" required></select><span class="err"></span></div></div>
+<div class="f"><label for="name">Your name</label><input id="name" name="name" type="text" required autocomplete="name"><span class="err"></span></div>
+<div class="f"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"><span class="err"></span></div>
+<div class="f"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"><span class="err"></span></div>
+<div class="f"><label for="message">Anything we should know? (optional)</label><textarea id="message" name="message" rows="4"></textarea><span class="err"></span></div>
+<div><button class="btn" type="submit">Request quote</button></div></form>
+<div><div class="board"><canvas id="board" role="img"></canvas></div><dl class="specs" id="sum" style="margin-top:1.25rem"></dl></div></div>
+<div class="gap"></div></div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<p>Rocket Cars is a fictional dealership built as a student project. It is not affiliated with or endorsed by Psyonix or Epic Games. Nothing here is for sale, and what you enter stays in your browser.</p>
+<nav aria-label="Footer"><a href="inventory.html">Inventory</a><a href="contact.html?topic=trade">Trade in a car</a><a href="https://github.com/mehdi-raza-011/Rocket-Cars">Source on GitHub</a><button class="textbtn" type="button" data-theme-toggle>Use light theme</button></nav>
+</div></footer>
+<div class="toasts" role="status" aria-live="polite"></div>
+<script src="js/car-images.js"></script>
+<script src="js/store.js"></script>
+<script src="js/led.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/quote.js"></script>
+</body>
+</html>

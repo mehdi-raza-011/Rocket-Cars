@@ -1,58 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Us - Rocket Cars</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Rocket Cars</title>
+<meta name="description" content="Ask a question or offer a car for trade.">
+<link rel="canonical" href="https://mehdi-raza-011.github.io/Rocket-Cars/contact.html">
+<meta property="og:title" content="Contact | Rocket Cars">
+<meta property="og:description" content="Ask a question or offer a car for trade.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mehdi-raza-011.github.io/Rocket-Cars/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0920">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('rc.v2.settings')).theme}catch(e){}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="notice" hidden></div>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><g fill="#9a6bff"><circle cx="3" cy="3" r="2.5"/><circle cx="9" cy="3" r="2.5"/><circle cx="9" cy="9" r="2.5"/><circle cx="15" cy="9" r="2.5"/><circle cx="15" cy="15" r="2.5"/><circle cx="9" cy="21" r="2.5"/><circle cx="15" cy="21" r="2.5"/><circle cx="3" cy="27" r="2.5"/><circle cx="9" cy="27" r="2.5"/></g><g fill="#ffb02e"><circle cx="21" cy="15" r="2.5"/><circle cx="27" cy="15" r="2.5"/></g></svg>Rocket Cars</a>
+<button class="btn alt small menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="inventory.html">Inventory</a>
+<a href="compare.html">Compare</a>
+<a href="about.html">About</a>
+<a href="contact.html" aria-current="page">Contact</a>
+<a href="login.html" class="push" data-account>Sign in</a>
+</nav>
+</div></header>
+<main id="main">
+<div class="wrap"><div class="pagehead"><h1>Contact us</h1><p>Ask a question, or tell us about a car you want to trade in.</p></div>
+<div class="two" id="contactarea"><form class="form" id="contact">
+<div class="f"><label for="topic">What is this about?</label><select id="topic" name="topic"><option value="question">A question</option><option value="trade">Trading in a car</option><option value="support">Help with a request</option></select><span class="err"></span></div>
+<div class="form" id="trade" hidden><div class="pair"><div class="f"><label for="tradeCar">Your car</label><input id="tradeCar" name="tradeCar" type="text" data-trade><span class="err"></span></div><div class="f"><label for="tradeMiles">Its mileage</label><input id="tradeMiles" name="tradeMiles" type="number" data-trade min="0" max="999999" inputmode="numeric"><span class="err"></span></div></div></div>
+<div class="f"><label for="name">Your name</label><input id="name" name="name" type="text" required autocomplete="name"><span class="err"></span></div>
+<div class="f"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"><span class="err"></span></div>
+<div class="f"><label for="message">Message</label><textarea id="message" name="message" rows="5" required data-empty="Write a short message so we know how to help."></textarea><span class="err"></span></div>
+<div><button class="btn" type="submit">Send message</button></div></form>
+<div><h2 style="margin-bottom:1rem">Find us</h2><dl class="specs"><dt>Email</dt><dd>hello@rocketcars.example</dd><dt>Phone</dt><dd>(555) 555-0142</dd><dt>Showroom</dt><dd>Automobile City, California</dd></dl></div></div>
+<div class="gap"></div></div>
+</main>
 
-  <header>
-    <h1>Contact Us</h1>
-    <nav>
-      <button onclick="location.href='index.html'">Home</button>
-      <button onclick="location.href='aboutus.html'">About Us</button>
-      <button onclick="location.href='signup.html'">Signup</button>
-      <button onclick="location.href='login.html'">Login</button>
-    </nav>
-  </header>
-
-  <main style="padding-top: 160px;">
-    <div style="display: flex; align-items: flex-start; justify-content: center; flex-wrap: wrap; gap: 60px; max-width: 1300px; margin: auto; padding: 0 40px;">
-      
-      
-      <div style="flex: 1; max-width: 480px;">
-        <img src="contactuspic1.jpeg" alt="Contact Image" style="width: 100%; max-width: 420px; border-radius: 12px; display: block; margin-bottom: 20px;" />
-
-        <div style="padding: 15px; text-align: center; background-color: rgba(255, 255, 255, 0.03); border-radius: 10px; max-width: 420px;">
-          <p><strong>Contact</strong><br>info@cars4life.com</p>
-          <p><strong>Based in</strong><br>Automobile City, California</p>
-        </div>
-      </div>
-
-      
-      <div style="flex: 1; max-width: 480px;">
-        <form action="#" method="post" style="display: flex; flex-direction: column; gap: 16px; margin-top: 0;">
-          <label for="name">Full Name</label>
-          <input type="text" id="name" name="name" required style="background-color: #1a1230; color: #e0e0f8; border: 1px solid #7c3aed; border-radius: 6px; padding: 10px;">
-
-          <label for="email">E-mail</label>
-          <input type="email" id="email" name="email" required style="background-color: #1a1230; color: #e0e0f8; border: 1px solid #7c3aed; border-radius: 6px; padding: 10px;">
-
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" required style="background-color: #1a1230; color: #e0e0f8; border: 1px solid #7c3aed; border-radius: 6px; padding: 10px;"></textarea>
-
-          <button type="submit" class="car-action-button">Contact Us</button>
-        </form>
-      </div>
-
-    </div>
-  </main>
-
-  <footer>
-    <p>&copy; 2025 Rocket Cars</p>
-  </footer>
-
+<footer class="foot"><div class="wrap">
+<p>Rocket Cars is a fictional dealership built as a student project. It is not affiliated with or endorsed by Psyonix or Epic Games. Nothing here is for sale, and what you enter stays in your browser.</p>
+<nav aria-label="Footer"><a href="inventory.html">Inventory</a><a href="contact.html?topic=trade">Trade in a car</a><a href="https://github.com/mehdi-raza-011/Rocket-Cars">Source on GitHub</a><button class="textbtn" type="button" data-theme-toggle>Use light theme</button></nav>
+</div></footer>
+<div class="toasts" role="status" aria-live="polite"></div>
+<script src="js/car-images.js"></script>
+<script src="js/store.js"></script>
+<script src="js/led.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/contact.js"></script>
 </body>
 </html>

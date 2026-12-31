@@ -1,73 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Registration Form</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create an account | Rocket Cars</title>
+<meta name="description" content="Create an account to save cars and follow requests.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Create an account | Rocket Cars">
+<meta property="og:description" content="Create an account to save cars and follow requests.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mehdi-raza-011.github.io/Rocket-Cars/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0920">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('rc.v2.settings')).theme}catch(e){}</script>
 </head>
 <body>
-  <header>
-    <h1>Registration Form</h1>
-    <button 
-      onclick="location.href='index.html'" 
-      style="
-        background-color: #321a5a;
-        color: white;
-        padding: 14px 28px;
-        font-size: 18px;
-        border: none;
-        border-radius: 6px;
-        margin-top: 10px;
-        cursor: pointer;
-        box-shadow: 0 0 10px #9333ea;
-        transition: background-color 0.3s ease, box-shadow 0.3s ease;"
-      onmouseover="this.style.backgroundColor='#4c1d95'; this.style.boxShadow='0 0 15px #c084fc';"
-      onmouseout="this.style.backgroundColor='#321a5a'; this.style.boxShadow='0 0 10px #9333ea';"
-    >
-      Return Home
-    </button>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
+<div class="notice" hidden></div>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><g fill="#9a6bff"><circle cx="3" cy="3" r="2.5"/><circle cx="9" cy="3" r="2.5"/><circle cx="9" cy="9" r="2.5"/><circle cx="15" cy="9" r="2.5"/><circle cx="15" cy="15" r="2.5"/><circle cx="9" cy="21" r="2.5"/><circle cx="15" cy="21" r="2.5"/><circle cx="3" cy="27" r="2.5"/><circle cx="9" cy="27" r="2.5"/></g><g fill="#ffb02e"><circle cx="21" cy="15" r="2.5"/><circle cx="27" cy="15" r="2.5"/></g></svg>Rocket Cars</a>
+<button class="btn alt small menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="inventory.html">Inventory</a>
+<a href="compare.html">Compare</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="login.html" class="push" data-account>Sign in</a>
+</nav>
+</div></header>
+<main id="main">
+<div class="narrow stack"><h1 style="font-size:2.2rem">Create an account</h1>
+<form class="form panel" id="signup">
+<div class="f"><label for="name">Full name</label><input id="name" name="name" type="text" required autocomplete="name"><span class="err"></span></div>
+<div class="f"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"><span class="err"></span></div>
+<div class="f"><label for="country">Country</label><select id="country" name="country" required autocomplete="country-name"><option value="">Choose a country</option><option>Malaysia</option><option>Singapore</option><option>Indonesia</option><option>Other</option></select><span class="err"></span></div>
+<div class="f"><label for="password">Password</label><input id="password" name="password" type="password" required minlength="8" autocomplete="new-password"><span class=hint>At least 8 characters</span><span class="err"></span></div>
+<div class="f"><label for="confirm">Confirm password</label><input id="confirm" name="confirm" type="password" required data-match="password" autocomplete="new-password"><span class="err"></span></div>
+<p class="hint muted">This is a demo. Your account is saved only in this browser, so use a password you don’t use anywhere else.</p><button class="btn" type="submit">Create account</button></form>
+<p>Already have an account? <a href="login.html">Sign in</a></p></div>
+</main>
 
-  <div class="main-content">
-    <form action="login.html" method="post" style="margin-top: 180px;">
-      <div class="form-group">
-        <label for="name">Full Name:</label>
-        <input type="text" id="name" name="name" required>
-      </div>
-
-      <div class="form-group">
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required>
-      </div>
-
-      <div class="form-group">
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required>
-      </div>
-
-      <div class="form-group">
-        <label for="confirm_password">Confirm Password:</label>
-        <input type="password" id="confirm_password" name="confirm_password" required>
-      </div>
-
-      <div class="form-group">
-        <label for="country">Country:</label>
-        <select name="country" id="country">
-          <option value="">Select Country</option>
-          <option value="MY">Malaysia</option>
-          <option value="SG">Singapore</option>
-          <option value="ID">Indonesia</option>
-        </select>
-      </div>
-
-      <button type="submit">Register</button>
-
-      <p style="text-align: center;">Already have an account?</p>
-      <div style="text-align: center;">
-        <button type="button" onclick="location.href='login.html'">Login Here</button>
-      </div>
-    </form>
-  </div>
+<footer class="foot"><div class="wrap">
+<p>Rocket Cars is a fictional dealership built as a student project. It is not affiliated with or endorsed by Psyonix or Epic Games. Nothing here is for sale, and what you enter stays in your browser.</p>
+<nav aria-label="Footer"><a href="inventory.html">Inventory</a><a href="contact.html?topic=trade">Trade in a car</a><a href="https://github.com/mehdi-raza-011/Rocket-Cars">Source on GitHub</a><button class="textbtn" type="button" data-theme-toggle>Use light theme</button></nav>
+</div></footer>
+<div class="toasts" role="status" aria-live="polite"></div>
+<script src="js/car-images.js"></script>
+<script src="js/store.js"></script>
+<script src="js/led.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/auth.js"></script>
 </body>
 </html>
