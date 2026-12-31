@@ -1,13 +1,15 @@
 (function () {
   'use strict';
-  const { $, $$ } = UI, home = (u) => { location.href = u.role === 'admin' ? 'admin.html' : 'account.html'; };
-  const li = $('#login'), su = $('#signup');
-  if (li) {
-    UI.onSubmit(li, async (d) => { const u = await RC.auth.signIn(d.id, d.password); $('#bad').hidden = !!u; if (u) home(u); });
-    $$('[data-demo]').forEach((b) => { b.onclick = async () => home(await RC.auth.signIn(b.dataset.demo, b.dataset.demo === 'admin' ? 'admin123' : 'cus123')); });
+  const { $, $$, esc } = UI, home = (u) => { location.href = u.role === 'admin' ? 'admin.html' : 'account.html'; };
+  const su = $('#signup'), list = $('#profiles');
+  $$('[data-demo]').forEach((b) => { b.onclick = () => home(RC.auth.demo(b.dataset.demo)); });
+  if (list) {
+    const users = RC.get('users'); $('#mine').hidden = !users.length;
+    list.innerHTML = users.map((u, i) => `<button class="btn alt" type="button" data-i="${i}">${esc(u.name)}</button>`).join('');
+    $$('[data-i]', list).forEach((b) => { b.onclick = () => home(RC.auth.open(users[b.dataset.i].email)); });
   }
-  if (su) UI.onSubmit(su, async (d) => {
-    const u = await RC.auth.signUp(d); if (u) return home(u);
-    const e = su.elements.email; e.setAttribute('aria-invalid', 'true'); $('.err', e.parentElement).textContent = 'That email already has an account. Sign in instead.'; e.focus();
+  if (su) UI.onSubmit(su, (d) => {
+    const u = RC.auth.create(d); if (u) return home(u);
+    const e = su.elements.email; e.setAttribute('aria-invalid', 'true'); $('.err', e.parentElement).textContent = 'A profile with that email already exists. Use a different one.'; e.focus();
   });
 })();

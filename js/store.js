@@ -55,39 +55,27 @@
     return v;
   };
 
-  /* Accounts. Passwords are salted and hashed, but this is still a front-end demo, not real security. */
-  async function hash(password, salt) {
-    if (!(window.crypto && crypto.subtle)) throw new Error('Open the site over https to create or use an account.');
-    const enc = new TextEncoder();
-    const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
-    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 150000 }, key, 256);
-    return Array.from(new Uint8Array(bits), (b) => b.toString(16).padStart(2, '0')).join('');
-  }
+  /* Profiles. There are no passwords: a profile is only a name and email kept in this browser. */
   const DEMO = {
-    customer: { pass: 'cus123', user: { name: 'Demo Customer', email: 'customer@example.com', role: 'customer' } },
-    admin: { pass: 'admin123', user: { name: 'Demo Admin', email: 'admin@example.com', role: 'admin' } }
+    customer: { name: 'Demo Customer', email: 'customer@example.com', role: 'customer' },
+    admin: { name: 'Demo Admin', email: 'admin@example.com', role: 'admin' }
   };
+  /* Earlier versions stored password hashes. Remove them. */
+  if ((read('users') || []).some((u) => u.hash || u.salt)) write('users', read('users').map(({ name, email, country }) => ({ name, email, country })));
   const auth = {
     user: () => get('session'),
-    async signIn(id, password) {
-      id = id.trim().toLowerCase();
-      const demo = Object.prototype.hasOwnProperty.call(DEMO, id) && DEMO[id];
-      if (demo && demo.pass === password) { write('session', demo.user); return demo.user; }
-      const u = get('users').find((x) => x.email === id);
-      if (u && u.hash === await hash(password, u.salt)) {
-        const s = { name: u.name, email: u.email, role: 'customer' }; write('session', s); return s;
-      }
-      return null;
+    demo(kind) { write('session', DEMO[kind]); return DEMO[kind]; },
+    open(email) {
+      const u = get('users').find((x) => x.email === email); if (!u) return null;
+      const s = { name: u.name, email: u.email, role: 'customer' }; write('session', s); return s;
     },
-    async signUp({ name, email, password, country }) {
-      email = email.trim().toLowerCase();
+    create({ name, email, country }) {
+      name = name.trim(); email = email.trim().toLowerCase();
       const users = get('users');
-      if (users.some((u) => u.email === email) || Object.values(DEMO).some((d) => d.user.email === email)) return null;
-      const salt = uid();
-      users.push({ name, email, country, salt, hash: await hash(password, salt) });
-      write('users', users);
+      if (users.some((u) => u.email === email) || Object.values(DEMO).some((d) => d.email === email)) return null;
+      write('users', users.concat({ name, email, country }));
       if (!get('customers').some((c) => c.email === email)) write('customers', get('customers').concat({ id: uid(), name, email, phone: '', address: country }));
-      const s = { name, email, role: 'customer' }; write('session', s); return s;
+      return auth.open(email);
     },
     signOut() { write('session', null); }
   };

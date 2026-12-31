@@ -25,7 +25,6 @@
       else if (v.rangeUnderflow) m = 'Enter ' + el.min + ' or more.';
       else if (v.rangeOverflow) m = 'Enter ' + el.max + ' or less.';
       else if (!v.valid) m = 'Check this value.';
-      else if (el.dataset.match && el.value !== form.elements[el.dataset.match].value) m = 'The two passwords don’t match.';
       if (!err.id) err.id = 'e' + Math.random().toString(36).slice(2, 8);
       err.textContent = m; el.setAttribute('aria-invalid', m ? 'true' : 'false');
       if (m) { el.setAttribute('aria-describedby', err.id); first = first || el; }
@@ -79,7 +78,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const u = RC.auth.user(), s = RC.get('settings'), a = $('[data-account]');
-    if (a && u) { a.textContent = u.role === 'admin' ? 'Admin' : 'My account'; a.href = u.role === 'admin' ? 'admin.html' : 'account.html'; if (/account\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page'); }
+    if (a && u) { a.textContent = u.role === 'admin' ? 'Admin' : 'My profile'; a.href = u.role === 'admin' ? 'admin.html' : 'account.html'; if (/account\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page'); }
     const n = $('.notice'); if (n && s.notice) { n.textContent = s.notice; n.hidden = false; }
     const m = $('.menu'), nav = $('.nav');
     if (m) m.onclick = () => { const o = nav.classList.toggle('open'); m.setAttribute('aria-expanded', o); };

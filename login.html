@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in | Rocket Cars</title>
-<meta name="description" content="Sign in to follow your requests and saved cars.">
+<title>Choose a profile | Rocket Cars</title>
+<meta name="description" content="Look around the Rocket Cars demo as a customer or an admin.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Sign in | Rocket Cars">
-<meta property="og:description" content="Sign in to follow your requests and saved cars.">
+<meta property="og:title" content="Choose a profile | Rocket Cars">
+<meta property="og:description" content="Look around the Rocket Cars demo as a customer or an admin.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mehdi-raza-011.github.io/Rocket-Cars/assets/social.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,18 +28,15 @@
 <a href="compare.html">Compare</a>
 <a href="about.html">About</a>
 <a href="contact.html">Contact</a>
-<a href="login.html" aria-current="page" class="push" data-account>Sign in</a>
+<a href="login.html" aria-current="page" class="push" data-account>Profiles</a>
 </nav>
 </div></header>
 <main id="main">
-<div class="narrow stack"><h1 style="font-size:2.2rem">Sign in</h1>
-<form class="form panel" id="login">
-<div class="f"><label for="id">Email or username</label><input id="id" name="id" type="text" required autocomplete="username" autocapitalize="none"><span class="err"></span></div>
-<div class="f"><label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="current-password"><span class="err"></span></div>
-<p class="err" id="bad" role="alert" style="color:var(--bad)" hidden>That email and password don’t match an account. Check both and try again.</p>
-<button class="btn" type="submit">Sign in</button></form>
-<p>New here? <a href="signup.html">Create an account</a></p>
-<div><p class="muted">Just looking around? Use a demo account.</p><div class="row" style="margin-top:.6rem"><button class="btn alt small" type="button" data-demo="customer">Demo customer</button><button class="btn alt small" type="button" data-demo="admin">Demo admin</button></div></div></div>
+<div class="narrow stack"><h1 style="font-size:2.2rem">Choose a profile</h1>
+<p class="muted">Rocket Cars is a demo, so there are no passwords. Pick who you want to look around as.</p>
+<div class="row"><button class="btn" type="button" data-demo="customer">Demo customer</button><button class="btn" type="button" data-demo="admin">Demo admin</button></div>
+<section id="mine" class="stack" style="padding-top:1.25rem" hidden><h2 style="font-size:1.3rem">Your profiles</h2><div class="row" id="profiles"></div></section>
+<p style="padding-top:1rem">Want your own? <a href="signup.html">Create a profile</a></p></div>
 </main>
 
 <footer class="foot"><div class="wrap">

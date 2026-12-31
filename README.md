@@ -13,7 +13,7 @@ A fictional battle-car dealership: a storefront where you can repaint cars on a 
 - Inventory with search, filters and sorting, kept in the URL so results can be shared
 - Compare up to three cars, save favourites and estimate monthly payments
 - Quote, trade-in and contact forms with inline validation
-- Accounts where customers follow their requests
+- Profiles where customers follow their requests, with no passwords
 
 **Admin dashboard**
 - Revenue, sales and stock overview with charts drawn in SVG
@@ -39,7 +39,7 @@ python3 -m http.server 8000
 ```text
 *.html            one file per page
 css/style.css     design tokens and components
-js/store.js       data layer (localStorage) and accounts
+js/store.js       data layer (localStorage) and profiles
 js/led.js         LED board renderer
 js/ui.js          shared interface: cards, forms, toasts, theme
 js/<page>.js      one script per page
@@ -48,7 +48,7 @@ assets/           font, icon, social image
 
 ## Good to know
 
-This is a front-end demo. All data stays in the visitor's own browser, so requests don't travel between devices, and sign-in shows how the flow works but doesn't secure anything. A real deployment would replace `js/store.js` with a server.
+This is a front-end demo. All data stays in the visitor's own browser, so requests don't travel between devices, and profiles are not a security feature: anyone can open the demo admin. A real deployment would replace `js/store.js` with a server.
 
 The original version is on the [`v1-original`](https://github.com/mehdi-raza-011/Rocket-Cars/tree/v1-original) branch.
 

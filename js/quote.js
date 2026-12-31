@@ -17,7 +17,7 @@
   UI.onSubmit(form, (d) => {
     const c = RC.car(d.car), t = total();
     if (!RC.addRequest({ type: 'Quote', car: c.id, carName: c.name, paint: d.paint, amount: t, name: d.name.trim(), email: d.email.trim().toLowerCase(), phone: d.phone, message: d.message.trim() })) UI.toast('Your browser blocked storage, so this will be lost when you leave.');
-    $('#quotearea').innerHTML = `<div class="done stack" tabindex="-1"><h2>Quote requested</h2><p>${esc(c.name)} in ${esc(d.paint)}, estimated at ${money(t)}.</p><p class="muted">This is a demo, so no email is sent. You can see the request ${u ? 'in your account' : 'by creating an account with ' + esc(d.email)}, and an admin can see it under Requests.</p><div class="row"><a class="btn" href="${u ? 'account.html' : 'signup.html'}">${u ? 'See your requests' : 'Create an account'}</a><a class="btn alt" href="inventory.html">Keep browsing</a></div></div>`;
+    $('#quotearea').innerHTML = `<div class="done stack" tabindex="-1"><h2>Quote requested</h2><p>${esc(c.name)} in ${esc(d.paint)}, estimated at ${money(t)}.</p><p class="muted">This is a demo, so no email is sent. You can see the request ${u ? 'in your profile' : 'by creating a profile with ' + esc(d.email)}, and an admin can see it under Requests.</p><div class="row"><a class="btn" href="${u ? 'account.html' : 'signup.html'}">${u ? 'See your requests' : 'Create a profile'}</a><a class="btn alt" href="inventory.html">Keep browsing</a></div></div>`;
     $('.done').focus(); scrollTo(0, 0);
   });
 })();

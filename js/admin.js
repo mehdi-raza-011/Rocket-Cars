@@ -2,7 +2,7 @@
   'use strict';
   const { $, $$, esc, money, date, toast } = UI, work = $('#work'), dlg = $('#dlg'), user = RC.auth.user();
   if (!user || user.role !== 'admin') { location.replace('login.html'); return; }
-  $('#out').onclick = () => { RC.auth.signOut(); location.href = 'index.html'; };
+  $('#out').onclick = () => { RC.auth.signOut(); location.href = 'login.html'; };
   const get = RC.get, save = (k, v) => { if (!RC.set(k, v)) toast('Browser storage is full, so this change won’t be kept.'); };
   const sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
   const view = {}; const state = { q: '', sort: null, dir: 1 };
