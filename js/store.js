@@ -22,8 +22,15 @@
     { id: 'drover', body: 'drover', name: 'Drover', price: 42000, year: 2025, mileage: 11000, condition: 'Pre-owned', stock: 7, speed: 58, handling: 55, impact: 95, build: B({ paint: 'rust', accent: 'ink', rim: 'chalk' }), blurb: 'A lifted pickup on oversized tyres. The heaviest hitter on the lot, with a spare in the bed for afterwards.' },
     { id: 'longjaw', body: 'longjaw', name: 'Longjaw', price: 58000, year: 2023, mileage: 12000, condition: 'Used', stock: 5, speed: 85, handling: 62, impact: 78, build: B({ paint: 'red', accent: 'chalk', skin: 'stripes', wheels: 'mesh', rim: 'chalk' }), blurb: 'A fastback with the engine coming through the bonnet. Loud, long and best pointed in a straight line.' },
     { id: 'slipknife', body: 'slipknife', name: 'Slipknife', price: 96000, year: 2026, mileage: 0, condition: 'New', stock: 3, speed: 97, handling: 79, impact: 42, build: B({ paint: 'lime', accent: 'ink', wheels: 'turbine', rim: 'ink', boost: 'ion' }), blurb: 'A wedge that slides under everything else on the pitch. The fastest car on wheels that we sell.' },
-    { id: 'skimmer', body: 'skimmer', name: 'Skimmer', price: 120000, year: 2027, mileage: 0, condition: 'New', stock: 2, speed: 92, handling: 93, impact: 35, build: B({ paint: 'violet', accent: 'ice', skin: 'circuit', wheels: 'turbine', rim: 'chalk', glow: 'violet', boost: 'ion' }), blurb: 'No tyres, no grip limit. Four rotors hold it a hand’s width off the grass, and it corners like nothing else.' }
+    { id: 'skimmer', body: 'skimmer', name: 'Skimmer', price: 120000, year: 2027, mileage: 0, condition: 'New', stock: 2, speed: 92, handling: 93, impact: 35, build: B({ paint: 'violet', accent: 'ice', skin: 'circuit', wheels: 'turbine', rim: 'chalk', glow: 'violet', boost: 'ion' }), blurb: 'No tyres, no grip limit. Four rotors hold it a hand’s width off the grass, and it corners like nothing else.' },
+    { id: 'sundae', body: 'sundae', name: 'Sundae', price: 22000, year: 2026, mileage: 0, condition: 'New', stock: 8, speed: 44, handling: 58, impact: 82, build: B({ paint: 'pink', accent: 'chalk', skin: 'stripes', wheels: 'blossom', rim: 'chalk', boost: 'confetti' }), blurb: 'An ice cream truck with a cone on the roof that is bigger than the driver. Nobody expects to lose to it.' },
+    { id: 'lunabug', body: 'lunabug', name: 'Lunabug', price: 38000, year: 2025, mileage: 4000, condition: 'Pre-owned', stock: 6, speed: 50, handling: 77, impact: 66, build: B({ paint: 'chalk', accent: 'marigold', wheels: 'mesh', rim: 'marigold', boost: 'ion' }), blurb: 'Six wheels, a bubble cockpit and a dish that never stops looking for home. Built for low gravity, good on grass.' },
+    { id: 'scuttle', body: 'scuttle', name: 'Scuttle', price: 47000, year: 2026, mileage: 0, condition: 'New', stock: 7, speed: 63, handling: 95, impact: 57, build: B({ paint: 'red', accent: 'marigold', wheels: 'saw', rim: 'marigold', boost: 'bubbles' }), blurb: 'A crab that goes forwards. The claws are not just for show, and the eyes are always watching.' },
+    { id: 'kettle', body: 'kettle', name: 'Kettle', price: 64000, year: 1998, mileage: 31000, condition: 'Used', stock: 4, speed: 60, handling: 41, impact: 98, build: B({ paint: 'green', accent: 'red', wheels: 'dagger', rim: 'red', boost: 'flame' }), blurb: 'A steam engine that jumped the rails and never looked back. Slow to boil, impossible to stop.' },
+    { id: 'hornback', body: 'hornback', name: 'Hornback', price: 78000, year: 2026, mileage: 0, condition: 'New', stock: 5, speed: 66, handling: 52, impact: 100, build: B({ paint: 'lime', accent: 'violet', skin: 'hex', wheels: 'turbine', rim: 'violet', boost: 'embers' }), blurb: 'Three horns, armour plates and a tail that hits back. The hardest shove on the lot, sixty-six million years in the making.' },
+    { id: 'gulper', body: 'gulper', name: 'Gulper', price: 110000, year: 2027, mileage: 0, condition: 'New', stock: 3, speed: 89, handling: 81, impact: 70, build: B({ paint: 'cobalt', accent: 'mint', skin: 'aurora', wheels: 'comet', rim: 'mint', glow: 'mint', boost: 'bubbles' }), blurb: 'It lives where the light doesn’t reach, so it brought its own. If you can see the lure, it is already too late.' }
   ];
+  const FEATURED = ['gulper', 'scuttle', 'hornback', 'kettle', 'lunabug', 'sundae', 'slipknife', 'skimmer'];
   const CUSTOMERS = [
     ['Jordan Rivers', 'jordan.rivers', '0110', '42 Sunset Blvd, Oceanview'], ['Emily Winters', 'emily.winters', '0121', '7 Pine Hill Road, Snowtown'],
     ['Mason Cole', 'mason.cole', '0132', '91 Elm Street, Lakeview'], ['Sophia Lane', 'sophia.lane', '0143', '18 Meadow Way, Riverdale'],
@@ -78,8 +85,15 @@
     signOut() { write('session', null); }
   };
 
+  /* Visitors who came before a car was added get it too, without touching what they changed. */
+  (function addNewCars() {
+    const have = read('cars'); if (!have) { write('known', CARS.map((c) => c.id)); return; }
+    const known = read('known') || ['brickett', 'pounce', 'haulmark', 'rallo', 'drover', 'longjaw', 'slipknife', 'skimmer'], fresh = CARS.filter((c) => !known.includes(c.id));
+    if (fresh.length) { write('cars', have.concat(fresh)); write('known', CARS.map((c) => c.id)); }
+  })();
+
   window.RC = {
-    DEFAULTS: Object.fromEntries(CARS.map((c) => [c.body, C.encode(c.build)])), get, set: write, uid, iso, auth,
+    FEATURED, DEFAULTS: Object.fromEntries(CARS.map((c) => [c.body, C.encode(c.build)])), get, set: write, uid, iso, auth,
     car: (id) => get('cars').find((c) => c.id === id),
     toggle(list, id, max) {
       const cars = get('cars'), v = get(list).filter((x) => x === id || cars.some((c) => c.id === x)), i = v.indexOf(id);

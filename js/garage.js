@@ -5,14 +5,15 @@
   let car = RC.car(UI.param('car') || '') || cars[0]; if (!car) { $('#bench').innerHTML = '<div><h1>Garage</h1><p>There are no cars to customise yet.</p></div>'; return; }
   let b = UI.param('b') ? K.decode(UI.param('b'), K.clean(car.build)) : K.clean(car.build), view = null, tab = 'paint';
   const cost = (v) => (v[1] ? '+' + money(v[1]) : 'Included') + (v[2] ? `, ${v[2].toLowerCase()}` : '');
-  const picks = (key, title, list, dir) => `<fieldset><legend>${title}</legend><div class="opts">${Object.entries(list).map(([k, v]) => `<label class="opt"><input type="radio" name="${key}" value="${k}" ${b[key] === k ? 'checked' : ''}>${dir && !(k === 'none') ? `<img src="assets/parts/${dir}-${k}.webp" alt="" width="240" height="150" loading="lazy">` : ''}<span><strong>${v[0]}</strong><small>${cost(v)}</small></span></label>`).join('')}</div></fieldset>`;
+  const picks = (key, title, list, dir) => { const an = K.ANIMATED[key] || [], all = Object.entries(list); return an.length ? pick(key, 'Animated ' + title.toLowerCase(), all.filter(([k]) => an.includes(k)), dir) + pick(key, title, all.filter(([k]) => !an.includes(k)), dir) : pick(key, title, all, dir); };
+  const pick = (key, title, list, dir) => `<fieldset><legend>${title}</legend><div class="opts">${list.map(([k, v]) => `<label class="opt"><input type="radio" name="${key}" value="${k}" ${b[key] === k ? 'checked' : ''}>${dir && !(k === 'none') ? `<img src="assets/parts/${dir}-${k}.webp" alt="" width="240" height="150" loading="lazy">` : ''}<span><strong>${v[0]}</strong><small>${cost(v)}</small></span></label>`).join('')}</div></fieldset>`;
   const colour = (key, title, none) => `<fieldset><legend>${title}: <span data-n="${key}"></span></legend>${UI.swatches(key, b[key], none)}</fieldset>`;
   const TABS = {
     paint: ['Paint', () => colour('paint', 'Colour') + picks('finish', 'Finish', K.FINISHES, 'finish')],
-    skin: ['Skins', () => picks('skin', 'Skin', K.SKINS, 'skin') + colour('accent', 'Second colour')],
+    skin: ['Skins', () => picks('skin', 'Skins', K.SKINS, 'skin') + colour('accent', 'Second colour')],
     wheels: ['Wheels', () => picks('wheels', 'Wheels', K.WHEELS, 'wheels') + colour('rim', 'Rim colour')],
     extras: ['Extras', () => picks('spoiler', 'Spoiler', K.SPOILERS, 'spoiler') + picks('topper', 'Topper', K.TOPPERS, 'topper') + colour('glow', 'Underglow', 'Off')],
-    boost: ['Boost', () => picks('boost', 'Boost trail', K.BOOSTS)]
+    boost: ['Boost', () => picks('boost', 'Boost trail', K.BOOSTS, 'boost')]
   };
   const names = () => $$('[data-n]').forEach((n) => { const v = b[n.dataset.n]; n.textContent = v === 'none' ? 'Off' : K.PAINTS[v][0]; });
   function kit() { $$('.kinds button').forEach((x) => { const on = x.dataset.k === tab; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; }); $('#kit').innerHTML = TABS[tab][1](); $('#kit').setAttribute('aria-labelledby', 't-' + tab); names(); }

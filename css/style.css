@@ -139,7 +139,7 @@ html:has(.garage){scroll-padding-bottom:11rem}
 .kinds{display:flex;gap:.25rem;overflow-x:auto;border-block:1px solid var(--line);padding-block:0!important}
 .kinds button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:600 1rem "Saira",sans-serif;padding:.85rem .6rem;cursor:pointer;white-space:nowrap}
 .kinds button:hover{color:var(--ink)}.kinds [aria-selected=true]{color:var(--ink);border-color:var(--mark)}
-.kit{flex:1}.kit fieldset+fieldset{margin-top:1.75rem}.kit legend{font-weight:650;font-size:1.1rem;margin-bottom:.75rem;padding:0}
+.kit{flex:1}.kit fieldset+fieldset{margin-top:1.75rem}.opts+.opts{margin-top:.6rem}.kit legend{font-weight:650;font-size:1.1rem;margin-bottom:.75rem;padding:0}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
 .opt{position:relative;border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
 .opt:hover{border-color:var(--field)}.opt input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
@@ -252,7 +252,7 @@ td .row{flex-wrap:nowrap;justify-content:flex-end}
 @media (max-width:560px){
   .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{font-size:.92rem;padding:0;font-stretch:88%}
   .till{gap:.5rem;padding-block:.75rem!important}.till details{display:none}.till .row{flex-wrap:nowrap;gap:.5rem}.till .btn{padding-inline:.7rem}.till .result{font-size:1.5rem}
-  .garage .stage{height:34vh}
+  .garage .stage{height:36vh}.stagebar button{min-width:40px;height:40px}.stagebar .fire{padding-inline:.7rem}.stagebar{gap:.3rem;left:.5rem;right:.5rem;bottom:.5rem}
   .pair,.filters{grid-template-columns:minmax(0,1fr)}
   .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .f:first-child{grid-column:1/-1}
   .kpis div{padding:.9rem .75rem}

@@ -2,15 +2,15 @@
 
 **🚀 Live site: [mehdi-raza-011.github.io/Rocket-Cars](https://mehdi-raza-011.github.io/Rocket-Cars/)**
 
-A fictional battle-car dealership: a storefront with a 3D garage where you can customise eight original cars, and an admin dashboard that runs on the same data. Plain HTML, CSS and JavaScript plus [three.js](https://threejs.org) for the 3D, with no framework, build step or backend server.
+A fictional battle-car dealership: a storefront with a 3D garage where you can customise fourteen original cars, and an admin dashboard that runs on the same data. Plain HTML, CSS and JavaScript plus [three.js](https://threejs.org) for the 3D, with no framework, build step or backend server.
 
 ![Rocket Cars](assets/social.png)
 
 ## What it does
 
 **Storefront**
-- Eight original 3D cars, built from code: Brickett, Pounce, Haulmark, Rallo, Drover, Longjaw, Slipknife and Skimmer
-- 3D garage with 14 paints, nine two-colour skins, five finishes, five wheel sets, three spoilers, four toppers, underglow and five boost trails
+- Fourteen original 3D cars, built from code, from a rally car to a crab, a dinosaur and a steam engine
+- 3D garage with 14 paints, 15 two-colour skins (six animated), five finishes, 12 wheel sets (five animated), three spoilers, 12 toppers, underglow and 11 boost trails
 - Price that updates as you build, plus saved builds and links to share them
 - Inventory with search, filters and sorting, kept in the URL so results can be shared
 - Compare up to three cars, save favourites and estimate monthly payments
@@ -43,7 +43,8 @@ python3 -m http.server 8000
 css/style.css     design tokens and components
 js/store.js       data layer (localStorage) and profiles
 js/catalog.js     paints, skins, parts and prices
-js/cars3d.js      the eight car models, built from code
+js/cars3d.js      puts a car together from its parts
+js/3d/            car bodies, wheels, skins, toppers and boosts
 js/stage3d.js     3D stage: camera, lights, underglow, boost trails
 js/garage.js      the garage page
 js/ui.js          shared interface: cards, forms, toasts, theme

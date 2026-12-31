@@ -92,6 +92,7 @@
       const add = (label, icon, fn) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', label); b.title = label; b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>`; b.onclick = fn; bar.append(b); };
       add('Turn left', '<path d="M14 5l-7 7 7 7"/>', () => s.turn(-0.5)); add('Turn right', '<path d="M10 5l7 7-7 7"/>', () => s.turn(0.5));
       if (opt && opt.zoom) { add('Zoom in', '<path d="M12 5v14M5 12h14"/>', () => s.dolly(0.85)); add('Zoom out', '<path d="M5 12h14"/>', () => s.dolly(1.18)); }
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { add('Pause animation', '<path d="M9 6v12M15 6v12"/>', (e) => { const on = s.pause(), b = e.currentTarget; b.setAttribute('aria-label', on ? 'Play animation' : 'Pause animation'); b.title = b.getAttribute('aria-label'); $('path', b).setAttribute('d', on ? 'M8 5l11 7-11 7z' : 'M9 6v12M15 6v12'); }); }
       const f = document.createElement('button'); f.type = 'button'; f.className = 'fire'; f.textContent = 'Fire boost'; f.onclick = () => s.boost(); bar.append(f); el.append(bar);
       return s;
     } catch (e) { const p = document.createElement('p'); p.className = 'stagenote'; p.textContent = 'The 3D view needs WebGL, which is off or not supported in this browser.'; el.append(p); return null; }
