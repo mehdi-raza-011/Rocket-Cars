@@ -2,7 +2,7 @@
    To connect a real backend, replace read() and write(). */
 (function () {
   'use strict';
-  const PREFIX = 'rc.v2.';
+  const PREFIX = 'rc.v3.';
   const memory = {};
   const read = (k) => {
     try { const v = localStorage.getItem(PREFIX + k); return v === null ? memory[k] : JSON.parse(v); }
@@ -13,18 +13,16 @@
     try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); return true; } catch (e) { return false; }
   };
 
-  const PAINTS = {
-    'Titanium White': '#ffffff', 'Crimson': '#ff2a45', 'Burnt Sienna': '#e56a2e', 'Saffron': '#ffd136',
-    'Forest Green': '#2fc463', 'Sky Blue': '#4fc6ff', 'Cobalt': '#4263ff', 'Purple': '#a552ff',
-    'Pink': '#ff69bd', 'Grey': '#8d94a8'
-  };
-  const REPAINT = 1500;
-
+  const C = window.CATALOG, B = (o) => C.clean(o);
   const CARS = [
-    { id: 'octane', name: 'Octane', price: 20000, year: 2025, mileage: 0, condition: 'New', hitbox: 'Octane', paint: 'Titanium White', boost: 'Standard', certified: 'Striker', stock: 10, blurb: 'The all-rounder. Balanced handling and predictable touches make it the easiest car here to get along with, at any level.' },
-    { id: 'dominus', name: 'Dominus', price: 25000, year: 2023, mileage: 12000, condition: 'Used', hitbox: 'Dominus', paint: 'Crimson', boost: 'Crimson Flamethrower', certified: 'Playmaker', stock: 5, blurb: 'Long, low and flat. Muscle-car looks with a wide nose that suits drivers who like controlled, drifting play.' },
-    { id: 'fennec', name: 'Fennec', price: 70000, year: 2023, mileage: 8000, condition: 'Pre-owned', hitbox: 'Fennec', paint: 'Sky Blue', boost: 'Sky Blue Lightning', certified: 'Turtle', stock: 15, blurb: 'Boxy and compact. What you see is what you hit, which is why precision drivers keep coming back to it.' },
-    { id: 'merc', name: 'Merc', price: 90000, year: 2020, mileage: 18000, condition: 'Pre-owned', hitbox: 'Merc', paint: 'Burnt Sienna', boost: 'Burnt Sienna Ion', certified: 'Guardian', stock: 7, blurb: 'A big-body build for heavy impacts. Tall, square and hard to move once it is parked in front of goal.' }
+    { id: 'brickett', body: 'brickett', name: 'Brickett', price: 14000, year: 2026, mileage: 0, condition: 'New', stock: 12, speed: 48, handling: 88, impact: 40, build: B({ paint: 'mint', accent: 'chalk', wheels: 'disc', rim: 'chalk' }), blurb: 'A city car that turns on the spot. It won’t win a drag race, but nothing here is quicker to a loose ball in a tight corner.' },
+    { id: 'pounce', body: 'pounce', name: 'Pounce', price: 18000, year: 2026, mileage: 0, condition: 'New', stock: 9, speed: 71, handling: 84, impact: 45, build: B({ paint: 'marigold', accent: 'ink', skin: 'tiger', rim: 'chalk' }), blurb: 'An open-frame buggy with long-travel suspension. Light, jumpy and very hard to pin down.' },
+    { id: 'haulmark', body: 'haulmark', name: 'Haulmark', price: 26000, year: 2024, mileage: 18000, condition: 'Used', stock: 6, speed: 52, handling: 46, impact: 91, build: B({ paint: 'ice', accent: 'chalk', skin: 'split', rim: 'chalk' }), blurb: 'A big one-box van that fills most of the goal by itself. Park it, and let them try to get past.' },
+    { id: 'rallo', body: 'rallo', name: 'Rallo', price: 34000, year: 2025, mileage: 6000, condition: 'Pre-owned', stock: 8, speed: 76, handling: 82, impact: 60, build: B({ paint: 'chalk', accent: 'red', skin: 'split', spoiler: 'wing', rim: 'chalk' }), blurb: 'Built for gravel stages and happy anywhere. The balanced pick if you want one car that does everything well.' },
+    { id: 'drover', body: 'drover', name: 'Drover', price: 42000, year: 2025, mileage: 11000, condition: 'Pre-owned', stock: 7, speed: 58, handling: 55, impact: 95, build: B({ paint: 'rust', accent: 'ink', rim: 'chalk' }), blurb: 'A lifted pickup on oversized tyres. The heaviest hitter on the lot, with a spare in the bed for afterwards.' },
+    { id: 'longjaw', body: 'longjaw', name: 'Longjaw', price: 58000, year: 2023, mileage: 12000, condition: 'Used', stock: 5, speed: 85, handling: 62, impact: 78, build: B({ paint: 'red', accent: 'chalk', skin: 'stripes', wheels: 'mesh', rim: 'chalk' }), blurb: 'A fastback with the engine coming through the bonnet. Loud, long and best pointed in a straight line.' },
+    { id: 'slipknife', body: 'slipknife', name: 'Slipknife', price: 96000, year: 2026, mileage: 0, condition: 'New', stock: 3, speed: 97, handling: 79, impact: 42, build: B({ paint: 'lime', accent: 'ink', wheels: 'turbine', rim: 'ink', boost: 'ion' }), blurb: 'A wedge that slides under everything else on the pitch. The fastest car on wheels that we sell.' },
+    { id: 'skimmer', body: 'skimmer', name: 'Skimmer', price: 120000, year: 2027, mileage: 0, condition: 'New', stock: 2, speed: 92, handling: 93, impact: 35, build: B({ paint: 'violet', accent: 'ice', skin: 'circuit', wheels: 'turbine', rim: 'chalk', glow: 'violet', boost: 'ion' }), blurb: 'No tyres, no grip limit. Four rotors hold it a hand’s width off the grass, and it corners like nothing else.' }
   ];
   const CUSTOMERS = [
     ['Jordan Rivers', 'jordan.rivers', '0110', '42 Sunset Blvd, Oceanview'], ['Emily Winters', 'emily.winters', '0121', '7 Pine Hill Road, Snowtown'],
@@ -39,14 +37,14 @@
   /* Sample sales are placed relative to today, so the dashboard never looks stale. */
   function seedSales() {
     const now = new Date();
-    return [[11, 6, 'octane', 4], [11, 19, 'dominus', 0], [10, 11, 'octane', 1], [9, 8, 'fennec', 2], [9, 23, 'octane', 3], [8, 14, 'dominus', 5],
-      [7, 5, 'merc', 7], [7, 21, 'octane', 0], [6, 13, 'fennec', 6], [5, 9, 'octane', 2], [5, 24, 'dominus', 4], [4, 7, 'fennec', 1], [4, 16, 'octane', 6],
-      [3, 12, 'merc', 3], [2, 4, 'octane', 5], [2, 18, 'fennec', 7], [1, 9, 'dominus', 2], [1, 15, 'merc', 0], [1, 26, 'octane', 1]
+    return [[11, 6, 'rallo', 4], [11, 19, 'brickett', 0], [10, 11, 'pounce', 1], [9, 8, 'longjaw', 2], [9, 23, 'rallo', 3], [8, 14, 'drover', 5],
+      [7, 5, 'slipknife', 7], [7, 21, 'brickett', 0], [6, 13, 'haulmark', 6], [5, 9, 'rallo', 2], [5, 24, 'drover', 4], [4, 7, 'longjaw', 1], [4, 16, 'pounce', 6],
+      [3, 12, 'skimmer', 3], [2, 4, 'brickett', 5], [2, 18, 'rallo', 7], [1, 9, 'drover', 2], [1, 15, 'slipknife', 0], [1, 26, 'pounce', 1]
     ].map(([m, d, car, c], i) => ({ id: 1001 + i, car, carName: CARS.find((x) => x.id === car).name, customer: CUSTOMERS[c].id, customerName: CUSTOMERS[c].name, date: iso(new Date(now.getFullYear(), now.getMonth() - m, d)), amount: CARS.find((x) => x.id === car).price }));
   }
   const DEFAULTS = {
     cars: () => CARS, customers: () => CUSTOMERS, sales: seedSales,
-    requests: () => [], users: () => [], saved: () => [], compare: () => [],
+    requests: () => [], builds: () => [], users: () => [], saved: () => [], compare: () => [],
     settings: () => ({ theme: 'dark', lowStock: 5, notice: '' }), session: () => null
   };
   const get = (k) => {
@@ -60,8 +58,8 @@
     customer: { name: 'Demo Customer', email: 'customer@example.com', role: 'customer' },
     admin: { name: 'Demo Admin', email: 'admin@example.com', role: 'admin' }
   };
-  /* Earlier versions stored password hashes. Remove them. */
-  if ((read('users') || []).some((u) => u.hash || u.salt)) write('users', read('users').map(({ name, email, country }) => ({ name, email, country })));
+  /* Clear what the earlier version of the site stored, including its password hashes. */
+  try { Object.keys(localStorage).filter((k) => k.startsWith('rc.v2.')).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* storage blocked */ }
   const auth = {
     user: () => get('session'),
     demo(kind) { write('session', DEMO[kind]); return DEMO[kind]; },
@@ -81,14 +79,14 @@
   };
 
   window.RC = {
-    PAINTS, REPAINT, get, set: write, uid, iso, auth,
+    DEFAULTS: Object.fromEntries(CARS.map((c) => [c.body, C.encode(c.build)])), get, set: write, uid, iso, auth,
     car: (id) => get('cars').find((c) => c.id === id),
     toggle(list, id, max) {
-      const v = get(list), i = v.indexOf(id);
+      const cars = get('cars'), v = get(list).filter((x) => x === id || cars.some((c) => c.id === x)), i = v.indexOf(id);
       if (i >= 0) v.splice(i, 1); else { if (max && v.length >= max) return null; v.push(id); }
       write(list, v); return i < 0;
     },
     addRequest(r) { const all = get('requests'); all.unshift(Object.assign({ id: uid(), date: iso(new Date()), status: 'New' }, r)); return write('requests', all); },
-    resetDemo() { ['cars', 'customers', 'sales', 'requests', 'saved', 'compare', 'settings'].forEach((k) => write(k, JSON.parse(JSON.stringify(DEFAULTS[k]())))); }
+    resetDemo() { ['cars', 'customers', 'sales', 'requests', 'builds', 'saved', 'compare', 'settings'].forEach((k) => write(k, JSON.parse(JSON.stringify(DEFAULTS[k]())))); }
   };
 })();

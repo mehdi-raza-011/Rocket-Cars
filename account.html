@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('rc.v2.settings')).theme}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('rc.v3.settings')).theme}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,6 +25,7 @@
 <button class="btn alt small menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav" aria-label="Main">
 <a href="inventory.html">Inventory</a>
+<a href="garage.html">Garage</a>
 <a href="compare.html">Compare</a>
 <a href="about.html">About</a>
 <a href="contact.html">Contact</a>
@@ -34,17 +35,17 @@
 <main id="main">
 <div class="wrap"><div class="pagehead split"><div><h1 id="hello"></h1><p id="who"></p></div><button class="btn alt small" type="button" id="out">Switch profile</button></div>
 <section><h2>Your requests</h2><div id="reqs"></div></section>
+<section style="padding-top:2.5rem"><h2 style="margin-bottom:1.5rem">Your builds</h2><ul class="builds" id="builds"></ul><div class="empty" id="nobuilds" style="padding:0" hidden><p>Save a build in the garage and it will show up here.</p><a class="btn alt" href="garage.html">Open the garage</a></div></section>
 <section class="band"><h2 style="margin-bottom:1.5rem">Saved cars</h2><ul class="cars" id="cars"></ul><div class="empty" id="none" hidden><p>Save a car from the inventory and it will show up here.</p><a class="btn" href="inventory.html">Browse inventory</a></div></section></div>
 </main>
 <div class="tray" role="region" aria-label="Cars to compare" hidden></div>
 <footer class="foot"><div class="wrap">
-<p>Rocket Cars is a fictional dealership built as a student project. It is not affiliated with or endorsed by Psyonix or Epic Games. Nothing here is for sale, and what you enter stays in your browser.</p>
+<p>Rocket Cars is a fictional dealership built as a student project. All the cars are original designs. Nothing here is for sale, and what you enter stays in your browser.</p>
 <nav aria-label="Footer"><a href="inventory.html">Inventory</a><a href="contact.html?topic=trade">Trade in a car</a><a href="https://github.com/mehdi-raza-011/Rocket-Cars">Source on GitHub</a><button class="textbtn" type="button" data-theme-toggle>Use light theme</button></nav>
 </div></footer>
 <div class="toasts" role="status" aria-live="polite"></div>
-<script src="js/car-images.js"></script>
+<script src="js/catalog.js"></script>
 <script src="js/store.js"></script>
-<script src="js/led.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/account.js"></script>
 </body>

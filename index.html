@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rocket Cars | Battle-cars, painted your way</title>
-<meta name="description" content="Browse battle-cars, try any paint on the LED board, compare models and request a quote.">
+<meta name="description" content="Browse battle-cars, customise them in 3D, compare models and request a quote.">
 <link rel="canonical" href="https://mehdi-raza-011.github.io/Rocket-Cars/">
 <meta property="og:title" content="Rocket Cars | Battle-cars, painted your way">
-<meta property="og:description" content="Browse battle-cars, try any paint on the LED board, compare models and request a quote.">
+<meta property="og:description" content="Browse battle-cars, customise them in 3D, compare models and request a quote.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mehdi-raza-011.github.io/Rocket-Cars/assets/social.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('rc.v2.settings')).theme}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('rc.v3.settings')).theme}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,6 +25,7 @@
 <button class="btn alt small menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav" aria-label="Main">
 <a href="inventory.html">Inventory</a>
+<a href="garage.html">Garage</a>
 <a href="compare.html">Compare</a>
 <a href="about.html">About</a>
 <a href="contact.html">Contact</a>
@@ -33,26 +34,25 @@
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap">
-<div><h1>Pick a car. Paint it. Take it to the pitch.</h1>
-<p>Four battle-cars, ten paint finishes. Try them on the board, then ask us for a quote.</p>
-<div class="row"><a class="btn" href="inventory.html">Browse inventory</a><a class="btn alt" href="contact.html?topic=trade">Trade in your car</a></div></div>
-<div><div class="board"><canvas id="hero" role="img"></canvas></div>
-<div class="rail"><div class="tabs" id="tabs" role="group" aria-label="Car on the board"></div>
-<fieldset><legend class="sr">Paint finish</legend><div class="paintline"><span id="paintname"></span><a id="herolink" href="car.html?id=octane">View Octane</a></div><div class="swatches" id="paints"></div></fieldset></div></div>
+<div><h1>Build a car nobody else has.</h1>
+<p>Eight original battle-cars and millions of ways to finish them. Spin one round, make it yours, then ask for a quote.</p>
+<div class="row"><a class="btn" href="garage.html">Open the garage</a><a class="btn alt" href="inventory.html">Browse inventory</a></div></div>
+<div><div id="hero"></div>
+<div class="rail"><div class="tabs" id="tabs" role="group" aria-label="Car on the stage"></div>
+<div class="paintline" style="margin:0"><span id="heroname"></span><a id="herolink" href="garage.html">Customise</a></div></div></div>
 </div></section>
 <section class="band tone"><div class="wrap"><div class="split"><h2>On the lot now</h2><a href="inventory.html">See all inventory</a></div><ul class="cars" id="cars"></ul></div></section>
 <section class="band"><div class="wrap"><h2>How buying works</h2>
-<ol class="steps"><li><h3>Choose a car and paint</h3><p>Every car comes in its listed finish. A repaint adds $1,500.</p></li><li><h3>Request a quote</h3><p>Send your details with the car you picked. You don’t need a profile.</p></li><li><h3>Follow it in your profile</h3><p>Create a profile with the same email address to see where your request stands.</p></li></ol></div></section>
+<ol class="steps"><li><h3>Build it</h3><p>Pick a car, then change the paint, skin, wheels and boost in the garage. The price updates as you go.</p></li><li><h3>Request a quote</h3><p>Send your details with the build you made. You don’t need a profile.</p></li><li><h3>Follow it in your profile</h3><p>Create a profile with the same email address to see where your request stands.</p></li></ol></div></section>
 </main>
 <div class="tray" role="region" aria-label="Cars to compare" hidden></div>
 <footer class="foot"><div class="wrap">
-<p>Rocket Cars is a fictional dealership built as a student project. It is not affiliated with or endorsed by Psyonix or Epic Games. Nothing here is for sale, and what you enter stays in your browser.</p>
+<p>Rocket Cars is a fictional dealership built as a student project. All the cars are original designs. Nothing here is for sale, and what you enter stays in your browser.</p>
 <nav aria-label="Footer"><a href="inventory.html">Inventory</a><a href="contact.html?topic=trade">Trade in a car</a><a href="https://github.com/mehdi-raza-011/Rocket-Cars">Source on GitHub</a><button class="textbtn" type="button" data-theme-toggle>Use light theme</button></nav>
 </div></footer>
 <div class="toasts" role="status" aria-live="polite"></div>
-<script src="js/car-images.js"></script>
+<script src="js/catalog.js"></script>
 <script src="js/store.js"></script>
-<script src="js/led.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/home.js"></script>
 </body>

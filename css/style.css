@@ -1,5 +1,5 @@
 /* Rocket Cars design system. One variable typeface (Saira), one action colour (violet),
-   and amber reserved for figures lit on the LED board. */
+   and one dark stage that every car stands on. */
 @font-face{font-family:"Saira";src:url("../assets/fonts/saira.woff2") format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
 
 :root{
@@ -8,7 +8,7 @@
   --ink:#f0ecfb; --muted:#b0a7cd; --link:#bfa6ff;
   --action:#7c3aed; --action-hover:#6d28d9; --on-action:#fff; --mark:#9a6bff;
   --good:#5fd39a; --warn:#ffc14d; --bad:#ff8d97;
-  --board:#07050f; --amber:#ffb02e;
+  --stage:radial-gradient(ellipse 75% 60% at 50% 62%,#3a2b66,#1b1435 58%,#120d25);
   --wrap:1240px; --gut:clamp(1rem,4vw,2.5rem);
 }
 [data-theme="light"]{
@@ -64,11 +64,17 @@ canvas,svg,img{display:block;max-width:100%}
 .row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
 .textbtn{background:none;border:0;padding:.4rem 0;color:var(--link);font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 
-/* LED board: the signature element */
-.board{background:var(--board);border:1px solid #2a2145;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;width:100%;aspect-ratio:var(--ar,104/80);text-decoration:none}
-.board canvas{flex:none;max-width:none}
+/* The stage: every car, live or still, sits on the same lit backdrop */
+.board,.stage{background:var(--stage);border-radius:8px;overflow:hidden;width:100%;display:block;position:relative;aspect-ratio:3/2}
+.board img,.stage>img{width:100%;height:100%;object-fit:contain}
+.stage canvas{position:absolute;inset:0;max-width:none;cursor:grab}.stage canvas:active{cursor:grabbing}
+.stagebar{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;display:flex;gap:.4rem;pointer-events:none}
+.stagebar button{pointer-events:auto;min-width:44px;height:44px;border:1px solid #7565a6;border-radius:5px;background:#120d25;color:#f0ecfb;display:grid;place-items:center;cursor:pointer;font:600 1rem "Saira",sans-serif}
+.stagebar button:hover{background:#2c2150}.stagebar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.stagebar .fire{margin-left:auto;padding-inline:1rem}
+.stagenote{position:absolute;left:1rem;right:1rem;bottom:.75rem;color:#f0ecfb;font-size:1rem}
 .rail{display:grid;gap:1.1rem;padding-top:1.1rem}
-.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.6rem,1fr));gap:.4rem}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.2rem,1fr));gap:.4rem}
 .tabs button{min-height:46px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--muted);font:600 1rem "Saira",sans-serif;font-stretch:108%;cursor:pointer}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-pressed="true"]{background:var(--raised);color:var(--ink);border-color:var(--mark)}
@@ -76,6 +82,7 @@ canvas,svg,img{display:block;max-width:100%}
 .swatches label{position:relative;width:38px;height:38px;cursor:pointer}
 .swatches input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .swatches input+span{display:block;width:100%;height:100%;border-radius:50%;border:1px solid var(--field);background:var(--c);box-shadow:inset 0 0 0 2px var(--ground)}
+.swatches .off{background:linear-gradient(135deg,transparent 46%,var(--bad) 46% 54%,transparent 54%)!important}
 .swatches input:checked+span{outline:3px solid var(--mark);outline-offset:2px}
 .swatches input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
 .paintline{display:flex;justify-content:space-between;gap:1rem;margin-bottom:.6rem}
@@ -117,6 +124,34 @@ input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:var(--action);mar
 .specs dd{text-align:right;font-weight:550}
 .tray{position:sticky;bottom:0;z-index:10;background:var(--raised);border-top:1px solid var(--field)}
 .tray .wrap{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;justify-content:space-between;padding-block:.75rem}
+
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem 1rem;align-items:center}
+.bars dt{color:var(--muted)}.bars i{display:block;height:8px;border-radius:4px;background:var(--raised);overflow:hidden}.bars i b{display:block;height:100%;background:var(--mark);border-radius:4px}
+.bars dd{font-weight:600;font-variant-numeric:tabular-nums}
+
+/* Garage */
+html:has(.garage){scroll-padding-bottom:11rem}
+.garage{display:grid;grid-template-columns:minmax(0,1fr) 27rem;align-items:start}
+.garage .stage{position:sticky;top:4.3rem;aspect-ratio:auto;height:calc(100vh - 4.3rem);min-height:26rem;border-radius:0}
+.bench{border-left:1px solid var(--line);min-height:calc(100vh - 4.3rem);display:flex;flex-direction:column}
+.bench>div{padding:1.25rem 1.5rem}
+.bench h1{font-size:1.75rem}
+.kinds{display:flex;gap:.25rem;overflow-x:auto;border-block:1px solid var(--line);padding-block:0!important}
+.kinds button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:600 1rem "Saira",sans-serif;padding:.85rem .6rem;cursor:pointer;white-space:nowrap}
+.kinds button:hover{color:var(--ink)}.kinds [aria-selected=true]{color:var(--ink);border-color:var(--mark)}
+.kit{flex:1}.kit fieldset+fieldset{margin-top:1.75rem}.kit legend{font-weight:650;font-size:1.1rem;margin-bottom:.75rem;padding:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.opt{position:relative;border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
+.opt:hover{border-color:var(--field)}.opt input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.opt:has(:checked){border-color:var(--mark);box-shadow:inset 0 0 0 1px var(--mark);background:var(--raised)}
+.opt:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.opt img{width:100%;aspect-ratio:8/5;object-fit:cover;background:var(--stage)}
+.opt span{padding:.55rem .75rem .65rem;line-height:1.35}.opt strong{display:block;font-weight:600}.opt small{color:var(--muted);font-size:.95rem}
+.till{position:sticky;bottom:0;background:var(--ground);border-top:1px solid var(--line);display:grid;gap:.85rem}
+.till .sum{display:flex;justify-content:space-between;align-items:baseline}
+.till .btn{flex:1 1 auto}
+.builds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:1.75rem 1.5rem}
+.builds h3{margin-top:.8rem;overflow-wrap:anywhere}
 
 /* Forms */
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:clamp(1.25rem,3vw,2rem)}
@@ -202,6 +237,11 @@ td .row{flex-wrap:nowrap;justify-content:flex-end}
   .side nav a[aria-current]{box-shadow:inset 0 -3px var(--mark)}
   .side .end{margin:0;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
 }
+@media (max-width:980px){
+  .garage{grid-template-columns:minmax(0,1fr)}
+  .garage .stage{position:sticky;top:0;height:42vh;min-height:15rem;z-index:5}
+  .bench{border-left:0}.top:has(~main .garage){position:static}
+}
 @media (max-width:860px){
   .top .menu{display:inline-flex;flex:none}
   .top .wrap{flex-wrap:wrap;gap:0 1rem}
@@ -210,6 +250,9 @@ td .row{flex-wrap:nowrap;justify-content:flex-end}
   .steps,.two{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:560px){
+  .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{font-size:.92rem;padding:0;font-stretch:88%}
+  .till{gap:.5rem;padding-block:.75rem!important}.till details{display:none}.till .row{flex-wrap:nowrap;gap:.5rem}.till .btn{padding-inline:.7rem}.till .result{font-size:1.5rem}
+  .garage .stage{height:34vh}
   .pair,.filters{grid-template-columns:minmax(0,1fr)}
   .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .f:first-child{grid-column:1/-1}
   .kpis div{padding:.9rem .75rem}

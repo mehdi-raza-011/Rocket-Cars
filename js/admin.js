@@ -34,17 +34,17 @@
     dlg.innerHTML = `<h2 id="dlgt">${title}</h2><form class="form"><div class="pair">${fields.map(([n, l, t, x]) => {
       const v = data[n] == null ? '' : data[n], a = `id="d_${n}" name="${n}"`;
       const ctl = t === 'select' ? `<select ${a} required>${x.map((o) => { const [val, lab] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}" ${String(val) === String(v) ? 'selected' : ''}>${esc(lab)}</option>`; }).join('')}</select>`
-        : t === 'textarea' ? `<textarea ${a} rows="3">${esc(v)}</textarea>` : t === 'file' ? `<input ${a} type="file" accept="image/*">` : `<input ${a} type="${t}" value="${esc(v)}" ${x || ''}>`;
-      return `<div class="f" ${t === 'textarea' || t === 'file' ? 'style="grid-column:1/-1"' : ''}><label for="d_${n}">${l}</label>${ctl}<span class="err"></span></div>`; }).join('')}</div>
+        : t === 'textarea' ? `<textarea ${a} rows="3">${esc(v)}</textarea>` : `<input ${a} type="${t}" value="${esc(v)}" ${x || ''}>`;
+      return `<div class="f" ${t === 'textarea' ? 'style="grid-column:1/-1"' : ''}><label for="d_${n}">${l}</label>${ctl}<span class="err"></span></div>`; }).join('')}</div>
       <div class="row"><button class="btn" type="submit">${button}</button><button class="btn alt" type="button" data-x>Cancel</button></div></form>`;
     $('[data-x]', dlg).onclick = () => dlg.close();
     UI.onSubmit($('form', dlg), async (d) => { await fn(d); dlg.close(); });
     dlg.showModal();
   }
   function remove(key, id, what, draw) {
-    const old = get(key), item = old.find((x) => String(x.id) === id);
-    save(key, old.filter((x) => x !== item)); draw(); badge();
-    toast(`${what(item)} deleted`, 'Undo', () => { save(key, old); route(); });
+    const old = get(key), item = old.find((x) => String(x.id) === id), at = old.indexOf(item);
+    save(key, old.filter((x) => x !== item)); draw(); badge(); work.focus();
+    toast(`${what(item)} deleted`, 'Undo', () => { const cur = get(key); cur.splice(Math.min(at, cur.length), 0, item); save(key, cur); route(); });
   }
 
   /* Overview */
@@ -56,13 +56,13 @@
     return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Revenue by month">${g}${data.map((d, i) => { const x = L + i * bw + (bw - 24) / 2, h = y(0) - y(d.v), r = Math.min(4, h); return `<g tabindex="0" role="img" aria-label="${d.full}: ${money(d.v)}" data-tip="${d.full}: ${money(d.v)}" data-x="${(x + 12) / W}" data-y="${y(d.v) / H}"><rect class="hit" x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}"/>${h ? `<path class="bar" d="M${x} ${y(0)}v${-(h - r)}q0 ${-r} ${r} ${-r}h${24 - 2 * r}q${r} 0 ${r} ${r}v${h - r}z"/>` : ''}<text x="${x + 12}" y="${H - 8}" text-anchor="middle">${d.l}</text></g>`; }).join('')}</svg>`;
   }
   function bars(data) {
-    const W = 420, rh = 46, L = 92, max = Math.max(...data.map((d) => d.v), 1);
-    return `<svg viewBox="0 0 ${W} ${data.length * rh}" role="group" aria-label="Cars sold by model">${data.map((d, i) => { const w = Math.max(6, (W - L - 40) * d.v / max), y = i * rh + 12; return `<g><text x="0" y="${y + 16}">${esc(d.l.length > 11 ? d.l.slice(0, 10) + '…' : d.l)}</text><path class="bar" d="M${L} ${y}h${w - 4}q4 0 4 4v14q0 4 -4 4h${-(w - 4)}z"/><text class="v" x="${L + w + 9}" y="${y + 16}">${d.v}</text></g>`; }).join('')}</svg>`;
+    const W = 420, rh = 36, L = 92, max = Math.max(...data.map((d) => d.v), 1);
+    return `<svg viewBox="0 0 ${W} ${data.length * rh}" role="group" aria-label="Cars sold by model">${data.map((d, i) => { const w = Math.max(6, (W - L - 40) * d.v / max), y = i * rh + 7; return `<g><text x="0" y="${y + 16}">${esc(d.l.length > 11 ? d.l.slice(0, 10) + '…' : d.l)}</text><path class="bar" d="M${L} ${y}h${w - 4}q4 0 4 4v14q0 4 -4 4h${-(w - 4)}z"/><text class="v" x="${L + w + 9}" y="${y + 16}">${d.v}</text></g>`; }).join('')}</svg>`;
   }
   view.overview = () => {
     const ms = months(), from = RC.iso(ms[0]), sales = get('sales').filter((s) => s.date >= from), cars = get('cars'), reqs = get('requests').filter((r) => r.status !== 'Closed'), low = cars.filter((c) => c.stock <= get('settings').lowStock);
     const rev = ms.map((m) => { const k = RC.iso(m).slice(0, 7); return { l: m.toLocaleDateString('en-GB', { month: 'short' }).slice(0, 3), full: m.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }), v: sum(sales.filter((s) => s.date.startsWith(k)), (s) => s.amount) }; });
-    const by = Object.entries(sales.reduce((o, s) => { o[s.carName] = (o[s.carName] || 0) + 1; return o; }, {})).map(([l, v]) => ({ l, v })).sort((a, b) => b.v - a.v).slice(0, 6);
+    const by = Object.entries(sales.reduce((o, s) => { o[s.carName] = (o[s.carName] || 0) + 1; return o; }, {})).map(([l, v]) => ({ l, v })).sort((a, b) => b.v - a.v).slice(0, 8);
     work.innerHTML = `<div class="split"><div><h1>Overview</h1><p class="muted">Last 12 months, sample data</p></div><button class="btn" type="button" id="sale">Record a sale</button></div>
       <dl class="kpis"><div><dt>Revenue</dt><dd>${money(sum(sales, (s) => s.amount))}</dd></div><div><dt>Cars sold</dt><dd>${sales.length}</dd></div><div><dt>Cars in stock</dt><dd>${sum(cars, (c) => c.stock)}</dd></div><div><dt>Open requests</dt><dd>${reqs.length}</dd></div></dl>
       <div class="charts"><section class="panel"><h3 style="margin-bottom:1.25rem">Revenue by month</h3><div class="chart" id="rev">${columns(rev)}</div><details><summary>Show as a table</summary><table><thead><tr><th>Month</th><th class="r">Revenue</th></tr></thead><tbody>${rev.map((d) => `<tr><td>${d.full}</td><td class="r">${money(d.v)}</td></tr>`).join('')}</tbody></table></details></section>
@@ -76,21 +76,20 @@
   };
 
   /* Inventory */
-  function shrink(file) {
-    return new Promise((ok, no) => { const i = new Image(), u = URL.createObjectURL(file); i.onload = () => { const s = Math.min(1, 96 / i.width, 72 / i.height), c = document.createElement('canvas'); c.width = Math.max(1, i.width * s); c.height = Math.max(1, i.height * s); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/png')); }; i.onerror = () => { URL.revokeObjectURL(u); no(new Error('That file isn’t an image we can read. Try a PNG or JPEG.')); }; i.src = u; });
-  }
+  const opts = (l) => Object.entries(l).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]);
   function carForm(c, draw) {
-    editor(c ? 'Edit ' + esc(c.name) : 'Add a car', c ? 'Save changes' : 'Add car', [['name', 'Name', 'text', 'required maxlength="40"'], ['price', 'Price (USD)', 'number', 'required min="1" max="10000000"'], ['year', 'Year', 'number', 'required min="1990" max="2100"'], ['mileage', 'Mileage', 'number', 'required min="0" max="999999"'], ['condition', 'Condition', 'select', ['New', 'Used', 'Pre-owned']], ['stock', 'In stock', 'number', 'required min="0" max="9999"'], ['paint', 'Paint', 'select', Object.keys(RC.PAINTS)], ['hitbox', 'Hitbox', 'text', 'required'], ['boost', 'Boost', 'text', 'required'], ['certified', 'Certified', 'text', 'required'], ['blurb', 'Description', 'textarea'], ['file', 'Photo (optional). Works best on a black background.', 'file']],
-      c || { year: new Date().getFullYear(), mileage: 0, stock: 1, boost: 'Standard' }, async (d) => {
-        const file = d.file; delete d.file; ['price', 'year', 'mileage', 'stock'].forEach((k) => { d[k] = Math.round(+d[k]); }); d.name = d.name.trim();
-        if (file && file.size) d.image = await shrink(file);
+    const now = c || { year: new Date().getFullYear(), mileage: 0, stock: 1, speed: 60, handling: 60, impact: 60 }, b = CATALOG.clean(now.build), C = CATALOG;
+    editor(c ? 'Edit ' + esc(c.name) : 'Add a car', c ? 'Save changes' : 'Add car', [['name', 'Name', 'text', 'required maxlength="40"'], ['body', '3D body', 'select', opts(C.BODIES)], ['price', 'Price (USD)', 'number', 'required min="1" max="10000000"'], ['stock', 'In stock', 'number', 'required min="0" max="9999"'], ['year', 'Year', 'number', 'required min="1990" max="2100"'], ['mileage', 'Mileage', 'number', 'required min="0" max="999999"'], ['condition', 'Condition', 'select', ['New', 'Used', 'Pre-owned']], ['paint', 'Paint', 'select', opts(C.PAINTS)], ['skin', 'Skin', 'select', opts(C.SKINS)], ['accent', 'Skin colour', 'select', opts(C.PAINTS)], ['speed', 'Speed (0 to 100)', 'number', 'required min="0" max="100"'], ['handling', 'Handling (0 to 100)', 'number', 'required min="0" max="100"'], ['impact', 'Impact (0 to 100)', 'number', 'required min="0" max="100"'], ['blurb', 'Description', 'textarea']],
+      Object.assign({}, now, { paint: b.paint, skin: b.skin, accent: b.accent }), (d) => {
+        ['price', 'year', 'mileage', 'stock', 'speed', 'handling', 'impact'].forEach((k) => { d[k] = Math.round(+d[k]); }); d.name = d.name.trim();
+        d.build = C.clean(Object.assign({}, b, { paint: d.paint, skin: d.skin, accent: d.accent })); delete d.paint; delete d.skin; delete d.accent;
         const all = get('cars'); if (c) Object.assign(all.find((x) => x.id === c.id), d); else all.push(Object.assign({ id: RC.uid() }, d));
         save('cars', all); draw(); toast(c ? 'Changes saved' : d.name + ' added');
       });
   }
   view.inventory = () => {
-    const draw = screen('Inventory', 'Add car', [['Car', 'name', (c) => `<span class="cellcar"><span class="board mini"><canvas aria-hidden="true"></canvas></span>${esc(c.name)}</span>`], ['Year', 'year'], ['Condition', 'condition', (c) => `<span style="white-space:nowrap">${esc(c.condition)}</span>`], ['Mileage', 'mileage', (c) => c.mileage.toLocaleString('en-US'), 1], ['Price', 'price', (c) => money(c.price), 1], ['Stock', 'stock', (c) => `<span class="tag ${c.stock > get('settings').lowStock ? 'good' : c.stock ? 'warn' : 'bad'}">${c.stock}<span class="sr">${c.stock > get('settings').lowStock ? '' : ', low'}</span></span>`, 1]],
-      () => get('cars'), (c) => btns(c.name), (d) => { $$('tbody tr', work).forEach((tr) => { const c = RC.car(tr.dataset.id); LED.draw($('canvas', tr), { car: c, paint: c.paint }); }); act('[data-edit]', (id) => carForm(RC.car(id), d)); act('[data-del]', (id) => remove('cars', id, (x) => x.name, d)); });
+    const draw = screen('Inventory', 'Add car', [['Car', 'name', (c) => `<span class="cellcar"><span class="board mini"><img alt=""></span>${esc(c.name)}</span>`], ['Year', 'year'], ['Condition', 'condition', (c) => `<span style="white-space:nowrap">${esc(c.condition)}</span>`], ['Mileage', 'mileage', (c) => c.mileage.toLocaleString('en-US'), 1], ['Price', 'price', (c) => money(c.price), 1], ['Stock', 'stock', (c) => `<span class="tag ${c.stock > get('settings').lowStock ? 'good' : c.stock ? 'warn' : 'bad'}">${c.stock}<span class="sr">${c.stock > get('settings').lowStock ? '' : ', low'}</span></span>`, 1]],
+      () => get('cars'), (c) => btns(c.name), (d) => { $$('tbody tr', work).forEach((tr) => UI.carImg($('img', tr), RC.car(tr.dataset.id))); act('[data-edit]', (id) => carForm(RC.car(id), d)); act('[data-del]', (id) => remove('cars', id, (x) => x.name, d)); });
     $('#new').onclick = () => carForm(null, draw);
   };
 
@@ -129,7 +128,7 @@
 
   /* Requests */
   view.requests = () => {
-    screen('Requests', '', [['Date', 'date', (r) => `<span style="white-space:nowrap">${date(r.date)}</span>`], ['From', 'name', (r) => `<strong>${esc(r.name)}</strong><br><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`], ['Type', 'type'], ['Details', 'message', (r) => (r.carName ? `${esc(r.carName)} in ${esc(r.paint)}, ${money(r.amount)}<br>` : '') + esc(r.message)], ['Status', 'status', (r) => `<select data-status aria-label="Status for ${esc(r.name)}" style="min-width:9rem">${['New', 'In progress', 'Closed'].map((s) => `<option ${s === r.status ? 'selected' : ''}>${s}</option>`).join('')}</select>`]],
+    screen('Requests', '', [['Date', 'date', (r) => `<span style="white-space:nowrap">${date(r.date)}</span>`], ['From', 'name', (r) => `<strong>${esc(r.name)}</strong><br><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`], ['Type', 'type'], ['Details', 'message', (r) => (r.code ? `<a href="garage.html?car=${encodeURIComponent(r.car)}&b=${encodeURIComponent(r.code)}">${esc(r.carName)} build</a>, ${money(r.amount)}<br>` : '') + esc(r.message)], ['Status', 'status', (r) => `<select data-status aria-label="Status for ${esc(r.name)}" style="min-width:9rem">${['New', 'In progress', 'Closed'].map((s) => `<option ${s === r.status ? 'selected' : ''}>${s}</option>`).join('')}</select>`]],
       () => get('requests'), (r) => `<button class="btn alt small" type="button" data-del>Delete<span class="sr"> request from ${esc(r.name)}</span></button>`, (d) => {
         $$('[data-status]').forEach((s) => { s.onchange = () => { const all = get('requests'); all.find((r) => r.id === idOf(s)).status = s.value; save('requests', all); badge(); toast('Status changed to ' + s.value.toLowerCase()); }; });
         act('[data-del]', (id) => remove('requests', id, (x) => 'Request from ' + x.name, d));
@@ -140,7 +139,7 @@
   view.settings = () => {
     const s = get('settings');
     work.innerHTML = `<h1>Settings</h1><form class="form" id="set" style="max-width:34rem;margin-top:1.75rem"><div class="f"><label for="notice">Notice at the top of the site</label><input id="notice" name="notice" maxlength="120" value="${esc(s.notice)}"><span class="hint">Leave empty to hide it.</span><span class="err"></span></div><div class="f"><label for="lowStock">Mark stock as low at</label><input id="lowStock" name="lowStock" type="number" min="0" max="999" required value="${s.lowStock}"><span class="err"></span></div><div><button class="btn" type="submit">Save settings</button></div></form>
-      <section style="margin-top:3rem;padding-top:1.75rem;border-top:1px solid var(--line);max-width:34rem" class="stack"><h2>Reset the demo</h2><p class="muted">Puts back the original cars, customers and sales, and deletes all requests, saved cars and settings in this browser.</p><button class="btn danger" type="button" id="reset">Reset demo data</button></section>`;
+      <section style="margin-top:3rem;padding-top:1.75rem;border-top:1px solid var(--line);max-width:34rem" class="stack"><h2>Reset the demo</h2><p class="muted">Puts back the original cars, customers and sales, and deletes all requests, saved cars, builds and settings in this browser.</p><button class="btn danger" type="button" id="reset">Reset demo data</button></section>`;
     UI.onSubmit($('#set'), (d) => { save('settings', Object.assign(get('settings'), { notice: d.notice.trim(), lowStock: +d.lowStock })); toast('Settings saved'); });
     $('#reset').onclick = () => { dlg.innerHTML = '<h2 id="dlgt">Reset demo data?</h2><p>Everything you added or changed in this browser will be gone. You can’t undo this.</p><div class="row" style="margin-top:1.5rem"><button class="btn danger" type="button" data-y>Reset demo data</button><button class="btn alt" type="button" data-x>Cancel</button></div>'; $('[data-x]', dlg).onclick = () => dlg.close(); $('[data-y]', dlg).onclick = () => { RC.resetDemo(); dlg.close(); badge(); location.hash = 'overview'; toast('Demo data reset'); }; dlg.showModal(); };
   };
@@ -148,10 +147,10 @@
   function badge() { const n = get('requests').filter((r) => r.status === 'New').length; $('[data-new]').textContent = n ? n + ' new' : ''; }
   let current;
   function route() {
-    const k = location.hash.slice(1); if (k === 'work') return;
+    let k = location.hash.slice(1); if (k === 'work') k = current || 'overview';
     const next = Object.prototype.hasOwnProperty.call(view, k) ? k : 'overview'; if (next !== current) { state.q = ''; state.sort = null; state.dir = 1; } current = next;
     $$('.side nav a').forEach((a) => { if (a.hash === '#' + current) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     view[current](); badge();
   }
-  addEventListener('hashchange', () => { route(); scrollTo(0, 0); }); route();
+  addEventListener('hashchange', () => { if (location.hash === '#work') return; route(); scrollTo(0, 0); }); route();
 })();

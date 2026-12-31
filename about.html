@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('rc.v2.settings')).theme}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('rc.v3.settings')).theme}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,6 +25,7 @@
 <button class="btn alt small menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav" aria-label="Main">
 <a href="inventory.html">Inventory</a>
+<a href="garage.html">Garage</a>
 <a href="compare.html">Compare</a>
 <a href="about.html" aria-current="page">About</a>
 <a href="contact.html">Contact</a>
@@ -34,22 +35,20 @@
 <main id="main">
 <div class="wrap"><div class="pagehead"><h1>We’re players who got tired of bad trades</h1></div>
 <div class="two" style="align-items:start"><div class="prose">
-<p>Rocket Cars brings your garage dreams to life. Whether you’re after a Titanium White Octane or a Fennec in a colour nobody else has, we have the inventory and speed to match how you play.</p>
+<p>Rocket Cars brings your garage dreams to life. Whether you’re after a plain white rally car or a chrome van with a rubber duck on the roof, you can build it here and see it from every side.</p>
 <h2>Our story</h2><p>A team of competitive players founded Rocket Cars in 2025, fed up with clunky trading systems and unreliable marketplaces. The goal has stayed the same since: make buying and selling cars simple, fast and secure.</p>
-<h2>Our team</h2><p>We’re gamers first: traders, designers and coders who know what makes this community good. We keep the shop stocked, and we’ll help you find the preset you have in mind.</p>
+<h2>Our team</h2><p>We’re gamers first: traders, designers and coders who know what makes this community good. We keep the shop stocked, and we designed every car on this site ourselves.</p>
 <div class="row" style="margin-top:2rem"><a class="btn" href="inventory.html">Browse inventory</a><a class="btn alt" href="contact.html">Contact us</a></div></div>
-<div class="board"><canvas id="board" role="img" aria-label="A Fennec painted purple on the LED board"></canvas></div></div><div class="gap"></div></div>
+<div class="board"><img src="assets/cars/haulmark.webp" alt="A blue and white Haulmark van" width="480" height="320"></div></div><div class="gap"></div></div>
 </main>
 
 <footer class="foot"><div class="wrap">
-<p>Rocket Cars is a fictional dealership built as a student project. It is not affiliated with or endorsed by Psyonix or Epic Games. Nothing here is for sale, and what you enter stays in your browser.</p>
+<p>Rocket Cars is a fictional dealership built as a student project. All the cars are original designs. Nothing here is for sale, and what you enter stays in your browser.</p>
 <nav aria-label="Footer"><a href="inventory.html">Inventory</a><a href="contact.html?topic=trade">Trade in a car</a><a href="https://github.com/mehdi-raza-011/Rocket-Cars">Source on GitHub</a><button class="textbtn" type="button" data-theme-toggle>Use light theme</button></nav>
 </div></footer>
 <div class="toasts" role="status" aria-live="polite"></div>
-<script src="js/car-images.js"></script>
+<script src="js/catalog.js"></script>
 <script src="js/store.js"></script>
-<script src="js/led.js"></script>
 <script src="js/ui.js"></script>
-<script src="js/about.js"></script>
 </body>
 </html>

@@ -42,7 +42,7 @@
   }
 
   const card = (c) => `<li class="car" data-id="${esc(c.id)}">
-    <a class="board" href="car.html?id=${encodeURIComponent(c.id)}" tabindex="-1" aria-hidden="true"><canvas></canvas></a>
+    <a class="board" href="car.html?id=${encodeURIComponent(c.id)}" tabindex="-1" aria-hidden="true"><img alt="" width="480" height="320"></a>
     <div class="headline"><h3><a href="car.html?id=${encodeURIComponent(c.id)}">${esc(c.name)}</a></h3><span class="price">${money(c.price)}</span></div>
     <p class="muted">${esc(c.year)}, ${esc(c.condition.toLowerCase())}, ${miles(c.mileage)}${c.stock > 0 ? '' : '. Out of stock'}</p>
     <div class="row"><label class="check"><input type="checkbox" data-compare ${RC.get('compare').includes(c.id) ? 'checked' : ''}>Compare<span class="sr"> ${esc(c.name)}</span></label>
@@ -54,7 +54,7 @@
   function cards(ul, list) {
     ul.innerHTML = list.map(card).join('');
     list.forEach((c, i) => {
-      const li = ul.children[i]; LED.draw($('canvas', li), { car: c, paint: c.paint });
+      const li = ul.children[i]; carImg($('img', li), c);
       const b = $('[data-save]', li); saveLabel(b, c.id, c.name);
       b.onclick = () => { RC.toggle('saved', c.id); saveLabel(b, c.id, c.name); ul.dispatchEvent(new CustomEvent('saved')); };
       const k = $('[data-compare]', li);
@@ -67,14 +67,46 @@
     const ids = RC.get('compare').filter((id) => RC.car(id)); t.hidden = !ids.length;
     if (!ids.length) return;
     t.innerHTML = `<div class="wrap"><span>Comparing ${ids.map((i) => esc(RC.car(i).name)).join(', ')}</span><span class="row"><button class="btn alt small" type="button">Clear</button><a class="btn small" href="compare.html">Compare ${ids.length > 1 ? ids.length + ' cars' : 'cars'}</a></span></div>`;
-    $('button', t).onclick = () => { RC.set('compare', []); $$('[data-compare]').forEach((x) => { x.checked = false; }); tray(); };
+    $('button', t).onclick = () => { RC.set('compare', []); $$('[data-compare]').forEach((x) => { x.checked = false; }); tray(); const n = $('[data-compare]'); if (n) n.focus(); };
   }
-  function swatches(box, current, on) {
-    box.innerHTML = Object.entries(RC.PAINTS).map(([n, h]) => `<label title="${n}"><input type="radio" name="paint" value="${n}" ${n === current ? 'checked' : ''}><span style="--c:${h}"></span><span class="sr">${n}</span></label>`).join('');
-    box.onchange = (e) => on(e.target.value);
+  function swatches(name, current, none) {
+    const o = Object.entries(CATALOG.PAINTS).map(([k, [n, h]]) => [k, n, h]); if (none) o.unshift(['none', none, 'transparent']);
+    return `<div class="swatches">${o.map(([k, n, h]) => `<label title="${n}"><input type="radio" name="${name}" value="${k}" ${k === current ? 'checked' : ''}><span class="${k === 'none' ? 'off' : ''}" style="--c:${h}"></span><span class="sr">${n}</span></label>`).join('')}</div>`;
   }
 
-  window.UI = { $, $$, esc, money, miles, date, toast, check, onSubmit, cards, tray, swatches, saveLabel, param: (k) => new URLSearchParams(location.search).get(k) };
+  /* 3D is loaded only when a page needs it */
+  let mod; const load3d = () => mod || (mod = import('./stage3d.js').then(() => window.Stage));
+  /* A car's picture: the ready-made one if it looks as listed, otherwise rendered on the spot */
+  function carImg(img, car, build) {
+    const b = build || CATALOG.clean(car.build), t = img._t = (img._t || 0) + 1, put = (src) => { if (img._t === t) img.src = src; };
+    if (CATALOG.encode(b) === RC.DEFAULTS[car.body]) { img.src = 'assets/cars/' + car.body + '.webp'; return; }
+    load3d().then((S) => { if (img._t === t) put(S.thumb(car.body, b)); }).catch(() => put('assets/cars/' + car.body + '.webp'));
+  }
+  /* Puts a live car in el. Resolves to null, with a still picture in place, when WebGL is missing. */
+  async function stage(el, car, build, opt) {
+    el.classList.add('stage'); const img = new Image(); img.alt = ''; img.src = 'assets/cars/' + car.body + '.webp'; el.append(img);
+    try {
+      const S = await load3d(), s = S.create(el, Object.assign({ body: car.body, build, spin: true }, opt)); img.remove();
+      s.canvas.setAttribute('role', 'img');
+      const bar = document.createElement('div'); bar.className = 'stagebar';
+      const add = (label, icon, fn) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', label); b.title = label; b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>`; b.onclick = fn; bar.append(b); };
+      add('Turn left', '<path d="M14 5l-7 7 7 7"/>', () => s.turn(-0.5)); add('Turn right', '<path d="M10 5l7 7-7 7"/>', () => s.turn(0.5));
+      if (opt && opt.zoom) { add('Zoom in', '<path d="M12 5v14M5 12h14"/>', () => s.dolly(0.85)); add('Zoom out', '<path d="M5 12h14"/>', () => s.dolly(1.18)); }
+      const f = document.createElement('button'); f.type = 'button'; f.className = 'fire'; f.textContent = 'Fire boost'; f.onclick = () => s.boost(); bar.append(f); el.append(bar);
+      return s;
+    } catch (e) { const p = document.createElement('p'); p.className = 'stagenote'; p.textContent = 'The 3D view needs WebGL, which is off or not supported in this browser.'; el.append(p); return null; }
+  }
+  const garage = (car, b) => 'garage.html?car=' + encodeURIComponent(car.id) + (b ? '&b=' + CATALOG.encode(b) : '');
+
+  /* Saved builds, used in the garage and on the profile page */
+  function builds(ul, empty) {
+    const all = RC.get('builds').filter((b) => RC.car(b.car)); empty.hidden = all.length > 0;
+    ul.innerHTML = all.map((b) => { const c = RC.car(b.car), u = garage(c, CATALOG.decode(b.code)); return `<li><a class="board" href="${u}" tabindex="-1" aria-hidden="true"><img alt="" width="480" height="320"></a><h3>${esc(b.name)}</h3><p class="muted">${esc(c.name)}, ${money(CATALOG.total(c, CATALOG.decode(b.code)))}</p><div class="row" style="margin-top:.7rem"><a class="btn alt small" href="${u}">Open<span class="sr"> ${esc(b.name)}</span></a><button class="btn alt small" type="button" data-id="${esc(b.id)}">Delete<span class="sr"> ${esc(b.name)}</span></button></div></li>`; }).join('');
+    all.forEach((b, i) => { const im = $('img', ul.children[i]); if (/^data:image\/(webp|png|jpeg);base64,/.test(b.thumb || '')) im.src = b.thumb; else carImg(im, RC.car(b.car), CATALOG.decode(b.code)); });
+    $$('[data-id]', ul).forEach((x) => { x.onclick = () => { const old = RC.get('builds'), gone = old.find((b) => b.id === x.dataset.id), at = old.indexOf(gone); RC.set('builds', old.filter((b) => b !== gone)); builds(ul, empty); const n = $('[data-id]', ul); if (n) n.focus(); else { ul.tabIndex = -1; ul.focus(); } toast(gone.name + ' deleted', 'Undo', () => { const cur = RC.get('builds'); cur.splice(Math.min(at, cur.length), 0, gone); RC.set('builds', cur); builds(ul, empty); }); }; });
+  }
+
+  window.UI = { $, $$, esc, money, miles, date, toast, check, onSubmit, cards, tray, swatches, saveLabel, load3d, carImg, stage, garage, builds, param: (k) => new URLSearchParams(location.search).get(k) };
 
   document.addEventListener('DOMContentLoaded', () => {
     const u = RC.auth.user(), s = RC.get('settings'), a = $('[data-account]');
